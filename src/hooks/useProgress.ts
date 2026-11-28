@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import type { UserProgress } from "../types/curriculum";
+import type { DailyXpGoal, UserProgress } from "../types/curriculum";
 import { getTodayKey, getYesterdayKey } from "../utils/date";
 
 export const PROGRESS_STORAGE_KEY = "logic-snaps-v1";
 export const MAX_HEARTS = 5;
-export const DAILY_XP_GOAL = 30;
+export const DAILY_XP_GOAL: DailyXpGoal = 30;
+export const DAILY_XP_GOAL_OPTIONS: readonly DailyXpGoal[] = [15, 30, 50];
+export const MAX_STREAK_SHIELDS = 2;
 export const DAILY_PUZZLE_XP = 5;
 
 function createInitialProgress(): UserProgress {
@@ -19,6 +21,8 @@ function createInitialProgress(): UserProgress {
     todayXp: 0,
     dailySolved: {},
     trickyIds: [],
+    dailyGoal: DAILY_XP_GOAL,
+    streakShields: 0,
   };
 
   try {
@@ -32,10 +36,22 @@ function createInitialProgress(): UserProgress {
 
   if (base.day !== today) {
     if (base.lastPlay !== yesterday && base.lastPlay !== today) {
-      base.streak = 0;
+      const shields = base.streakShields ?? 0;
+      if (base.streak > 0 && shields > 0) {
+        base.streakShields = shields - 1;
+        base.shieldProtectedDay = today;
+      } else {
+        base.streak = 0;
+      }
     }
     base.day = today;
     base.todayXp = 0;
+  } else if (
+    base.lastShieldDay !== today &&
+    base.todayXp >= (base.dailyGoal ?? DAILY_XP_GOAL)
+  ) {
+    base.streakShields = Math.min(MAX_STREAK_SHIELDS, (base.streakShields ?? 0) + 1);
+    base.lastShieldDay = today;
   }
 
   return base;
@@ -87,6 +103,22 @@ export function useProgress() {
     });
   }, []);
 
+  const setDailyGoal = useCallback((goal: DailyXpGoal) => {
+    const today = getTodayKey();
+    setProgress((prev) => {
+      const earnedToday = prev.lastShieldDay === today;
+      const shouldAward = !earnedToday && prev.todayXp >= goal;
+      return {
+        ...prev,
+        dailyGoal: goal,
+        streakShields: shouldAward
+          ? Math.min(MAX_STREAK_SHIELDS, (prev.streakShields ?? 0) + 1)
+          : (prev.streakShields ?? 0),
+        lastShieldDay: shouldAward ? today : prev.lastShieldDay,
+      };
+    });
+  }, []);
+
   const recordCompletion = useCallback(
     (params: { xpEarned: number; lessonKey: string | null; refillHearts: boolean }): number => {
       const today = getTodayKey();
@@ -97,15 +129,23 @@ export function useProgress() {
         const nextDone = params.lessonKey
           ? { ...prev.done, [params.lessonKey]: true }
           : prev.done;
+        const goal = prev.dailyGoal ?? DAILY_XP_GOAL;
+        const nextTodayXp = prev.todayXp + params.xpEarned;
+        const earnedShield = prev.lastShieldDay !== today && nextTodayXp >= goal;
+        const nextShields = earnedShield
+          ? Math.min(MAX_STREAK_SHIELDS, (prev.streakShields ?? 0) + 1)
+          : (prev.streakShields ?? 0);
 
         return {
           ...prev,
           xp: prev.xp + params.xpEarned,
-          todayXp: prev.todayXp + params.xpEarned,
+          todayXp: nextTodayXp,
           streak: computedStreak,
           lastPlay: today,
           done: nextDone,
           hearts: params.refillHearts ? MAX_HEARTS : prev.hearts,
+          streakShields: nextShields,
+          lastShieldDay: earnedShield ? today : prev.lastShieldDay,
         };
       });
 
@@ -121,12 +161,21 @@ export function useProgress() {
         return prev;
       }
       const computedStreak = getNextStreak(prev, today);
+      const goal = prev.dailyGoal ?? DAILY_XP_GOAL;
+      const nextTodayXp = prev.todayXp + DAILY_PUZZLE_XP;
+      const earnedShield = prev.lastShieldDay !== today && nextTodayXp >= goal;
+      const nextShields = earnedShield
+        ? Math.min(MAX_STREAK_SHIELDS, (prev.streakShields ?? 0) + 1)
+        : (prev.streakShields ?? 0);
+
       return {
         ...prev,
         xp: prev.xp + DAILY_PUZZLE_XP,
-        todayXp: prev.todayXp + DAILY_PUZZLE_XP,
+        todayXp: nextTodayXp,
         streak: computedStreak,
         lastPlay: today,
+        streakShields: nextShields,
+        lastShieldDay: earnedShield ? today : prev.lastShieldDay,
         dailySolved: {
           ...(prev.dailySolved ?? {}),
           [today]: Math.max(1, attempts),
@@ -140,6 +189,7 @@ export function useProgress() {
     loseHeart,
     recordMissedPuzzle,
     clearTrickyPuzzle,
+    setDailyGoal,
     recordCompletion,
     recordDailySolve,
   } as const;

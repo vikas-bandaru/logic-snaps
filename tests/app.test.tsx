@@ -112,6 +112,8 @@ describe("Logic Snaps Learn", () => {
 
     // Share is visible in Classic
     expect(screen.getByRole("button", { name: "Share" })).toBeInTheDocument();
+    // Tomorrow's teaser appears once solved
+    expect(screen.getByText(/Up tomorrow: Daily #/i)).toBeInTheDocument();
 
     // Share is hidden in Kids mode
     fireEvent.click(screen.getByRole("button", { name: "Kids" }));
@@ -431,6 +433,74 @@ describe("Logic Snaps Learn", () => {
 
     fireEvent.click(unlockedVenn);
     expect(screen.getByText(/Groups and overlaps · puzzle 1 of 5/i)).toBeInTheDocument();
+  });
+
+  it("supports custom Daily XP Goal (15/30/50) and Streak Shield auto-protection", () => {
+    localStorage.setItem(
+      PROGRESS_STORAGE_KEY,
+      JSON.stringify({
+        xp: 15,
+        streak: 4,
+        hearts: 5,
+        done: {},
+        day: "2020-01-01",
+        todayXp: 15,
+        lastPlay: "2020-01-01",
+        dailyGoal: 15,
+        streakShields: 1,
+      }),
+    );
+
+    render(<App />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    fireEvent.click(within(nav).getByRole("button", { name: /Badges/i }));
+
+    // Shield protected the 4-day streak across missed days and consumed 1 shield -> 0/2
+    expect(document.getElementById("mStreak")).toHaveTextContent("4");
+    expect(screen.getByText("🛡️ 0/2")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Your Streak Shield protected your streak after a missed day!/i),
+    ).toBeInTheDocument();
+
+    // Custom Daily XP goal switches between 15 / 30 / 50 XP and persists
+    expect(screen.getByText("Daily goal · 15 XP")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "50 XP" }));
+    expect(screen.getByText("Daily goal · 50 XP")).toBeInTheDocument();
+
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}");
+    expect(saved.dailyGoal).toBe(50);
+    expect(saved.streakShields).toBe(0);
+    expect(saved.streak).toBe(4);
+
+    // Lowering daily goal when todayXp already meets the new goal awards 1 shield once/day
+    cleanup();
+    localStorage.setItem(
+      PROGRESS_STORAGE_KEY,
+      JSON.stringify({
+        xp: 20,
+        streak: 1,
+        hearts: 5,
+        done: {},
+        day: getTodayKey(),
+        todayXp: 20,
+        lastPlay: getTodayKey(),
+        dailyGoal: 30,
+        streakShields: 0,
+      }),
+    );
+
+    render(<App />);
+    const nav2 = screen.getByRole("navigation", { name: "Primary" });
+    fireEvent.click(within(nav2).getByRole("button", { name: /Badges/i }));
+    expect(screen.getByText("🛡️ 0/2")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "15 XP" }));
+    expect(screen.getByText("🛡️ 1/2")).toBeInTheDocument();
+
+    // Toggling goal again on the same day does not double-award shields
+    fireEvent.click(screen.getByRole("button", { name: "30 XP" }));
+    fireEvent.click(screen.getByRole("button", { name: "15 XP" }));
+    expect(screen.getByText("🛡️ 1/2")).toBeInTheDocument();
   });
 });
 
