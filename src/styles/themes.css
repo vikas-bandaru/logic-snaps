@@ -1,0 +1,43 @@
+html[data-theme] {
+  --bg: #fafaf7;
+  --bg2: #fafaf7;
+  --surf: #ffffff;
+  --surf2: #ecebe6;
+  --yel: #0f766e;
+  --cy: #0f766e;
+  --pk: #c2410c;
+  --ok: #2f855a;
+  --ink: #1f2328;
+  --ink2: #57606a;
+  --line: #dad8d2;
+  --onacc: #ffffff;
+  --accsoft: #e3f1ef;
+}
+
+html[data-theme="kids"] {
+  --bg: #fffbf2;
+  --bg2: #fffbf2;
+  --surf2: #f3eee2;
+  --yel: #c2410c;
+  --cy: #0f766e;
+  --accsoft: #fdebdd;
+  --r: 20px;
+}
+
+html[data-theme="kids"] body {
+  font-size: 16.5px;
+}
+
+html[data-theme="grown"] {
+  --bg: #ffffff;
+  --bg2: #ffffff;
+  --surf2: #f1f1ef;
+  --yel: #1f2328;
+  --cy: #0f766e;
+  --accsoft: #eef0f2;
+  --r: 10px;
+}
+
+html[data-theme="grown"] body {
+  font-size: 14.5px;
+}

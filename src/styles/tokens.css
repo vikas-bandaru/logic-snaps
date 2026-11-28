@@ -1,0 +1,20 @@
+:root {
+  --bg: #fafaf7;
+  --bg2: #fafaf7;
+  --surf: #ffffff;
+  --surf2: #ecebe6;
+  --yel: #0f766e;
+  --cy: #0f766e;
+  --pk: #c2410c;
+  --ok: #2f855a;
+  --ink: #1f2328;
+  --ink2: #57606a;
+  --line: #dad8d2;
+  --onacc: #ffffff;
+  --accsoft: #e3f1ef;
+  --ring-track: rgba(31, 35, 40, 0.12);
+  --sans: "Geist", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --r: 16px;
+  --tap: 44px;
+}
