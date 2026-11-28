@@ -1,12 +1,16 @@
 import { MAX_HEARTS } from "../../hooks/useProgress";
+import type { ThemeId } from "../../types/curriculum";
 
 interface TopBarProps {
+  theme: ThemeId;
   streak: number;
   xp: number;
   hearts: number;
 }
 
-export function TopBar({ streak, xp, hearts }: TopBarProps) {
+export function TopBar({ theme, streak, xp, hearts }: TopBarProps) {
+  const isKidsShield = theme === "kids";
+
   return (
     <header className="top">
       <div className="brand">
@@ -19,13 +23,23 @@ export function TopBar({ streak, xp, hearts }: TopBarProps) {
         <div className="meter x" aria-label={`XP: ${xp}`}>
           <span aria-hidden="true">⚡</span> <b id="mXp">{xp}</b>
         </div>
-        <div
-          className="meter h"
-          id="mHearts"
-          aria-label={`Hearts: ${hearts} of ${MAX_HEARTS}`}
-        >
-          <span aria-hidden="true">♥</span> <b>{hearts}</b>
-        </div>
+        {isKidsShield ? (
+          <div
+            className="meter shield"
+            id="mHearts"
+            aria-label="Kids Shield: unlimited tries"
+          >
+            <span aria-hidden="true">🛡️</span> <b>∞</b>
+          </div>
+        ) : (
+          <div
+            className="meter h"
+            id="mHearts"
+            aria-label={`Hearts: ${hearts} of ${MAX_HEARTS}`}
+          >
+            <span aria-hidden="true">♥</span> <b>{hearts}</b>
+          </div>
+        )}
       </div>
     </header>
   );

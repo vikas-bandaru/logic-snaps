@@ -82,7 +82,7 @@ export function App() {
     costHearts: boolean,
     mode: LessonContext["mode"] = key ? "lesson" : "practice",
   ) => {
-    if (costHearts && progress.hearts <= 0) {
+    if (costHearts && theme !== "kids" && progress.hearts <= 0) {
       setHeartsDialogOpen(true);
       return;
     }
@@ -165,7 +165,12 @@ export function App() {
 
   return (
     <div className="app" id="top">
-      <TopBar streak={progress.streak} xp={progress.xp} hearts={progress.hearts} />
+      <TopBar
+        theme={theme}
+        streak={progress.streak}
+        xp={progress.xp}
+        hearts={progress.hearts}
+      />
       <ThemePicker theme={theme} onSelectTheme={setTheme} />
 
       <main className="app-main">
@@ -182,6 +187,7 @@ export function App() {
         )}
         {view === "practice" && (
           <PracticeView
+            theme={theme}
             progress={progress}
             onStartPractice={handleStartPractice}
             onStartTrickyPractice={handleStartTrickyPractice}
