@@ -157,3 +157,29 @@ export function formatHearts(hearts: number, maxHearts: number = 5): string {
   const clamped = Math.max(0, Math.min(maxHearts, hearts));
   return "♥".repeat(clamped) + "♡".repeat(maxHearts - clamped);
 }
+
+export function getTrickyQuestions(
+  units: Unit[],
+  trickyIds: readonly string[] = [],
+): Question[] {
+  if (trickyIds.length === 0) return [];
+  const byId = new Map<string, Question>();
+  for (const unit of units) {
+    for (const lesson of unit.lessons) {
+      for (const q of lesson.questions) {
+        if (q.id) byId.set(q.id, q);
+      }
+    }
+  }
+  const questions: Question[] = [];
+  const seen = new Set<string>();
+  for (const id of trickyIds) {
+    if (seen.has(id)) continue;
+    const match = byId.get(id);
+    if (match) {
+      seen.add(id);
+      questions.push(match);
+    }
+  }
+  return questions;
+}

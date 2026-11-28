@@ -12,6 +12,8 @@ interface LessonPlayerProps {
   initialQuestions: Question[];
   hearts: number;
   onLoseHeart: () => void;
+  onMissQuestion?: (questionId: string) => void;
+  onClearTricky?: (questionId: string) => void;
   onQuit: () => void;
   onFinish: (stats: { won: boolean; asked: number; right: number }) => void;
 }
@@ -22,6 +24,8 @@ export function LessonPlayer({
   initialQuestions,
   hearts,
   onLoseHeart,
+  onMissQuestion,
+  onClearTricky,
   onQuit,
   onFinish,
 }: LessonPlayerProps) {
@@ -65,7 +69,13 @@ export function LessonPlayer({
     setAsked((prev) => prev + 1);
     if (ok) {
       setRight((prev) => prev + 1);
+      if (context.mode === "tricky" && rawQuestion.id) {
+        onClearTricky?.(rawQuestion.id);
+      }
     } else {
+      if (rawQuestion.id) {
+        onMissQuestion?.(rawQuestion.id);
+      }
       if (context.costHearts) {
         setHeartsRemaining((prev) => Math.max(0, prev - 1));
         onLoseHeart();
