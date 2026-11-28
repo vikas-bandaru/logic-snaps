@@ -120,6 +120,7 @@ export interface UserProgress {
   day: string;
   todayXp: number;
   lastPlay?: string;
+  dailySolved?: Record<string, number>;
 }
 
 export interface LessonContext {

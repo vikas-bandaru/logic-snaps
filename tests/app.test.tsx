@@ -1,8 +1,13 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import App from "../src/App";
-import { UNITS } from "../src/data/curriculum";
+import { DAILY_PUZZLES, UNITS } from "../src/data/curriculum";
 import { adaptQuestion } from "../src/data/themeAdaptations";
+import {
+  getDailyPuzzleIndex,
+  isDailyGuessCorrect,
+} from "../src/utils/curriculum";
+import { getTodayKey } from "../src/utils/date";
 import { CircuitQuestion } from "../src/components/player/questions/CircuitQuestion";
 import { MatchQuestion } from "../src/components/player/questions/MatchQuestion";
 import { OrderQuestion } from "../src/components/player/questions/OrderQuestion";
@@ -81,6 +86,54 @@ describe("Logic Snaps Learn", () => {
     fireEvent.click(btn);
     expect(screen.getByRole("button", { name: "Hide answer" })).toBeInTheDocument();
     expect(screen.getByText(/→/)).toBeInTheDocument();
+  });
+
+  it("solves the daily puzzle interactively, awards +5 XP, and gates Share for Kids", () => {
+    const todayPuzzle =
+      DAILY_PUZZLES[getDailyPuzzleIndex(DAILY_PUZZLES.length, getTodayKey())];
+
+    render(<App />);
+    const input = screen.getByLabelText(/Your answer for today's daily puzzle/i);
+    const checkBtn = screen.getByRole("button", { name: "Check" });
+
+    // Wrong guess
+    fireEvent.change(input, { target: { value: "wrong-answer" } });
+    fireEvent.click(checkBtn);
+    expect(screen.getByRole("status")).toHaveTextContent(/Not quite/i);
+
+    // Correct guess
+    fireEvent.change(input, { target: { value: todayPuzzle.answer } });
+    fireEvent.click(checkBtn);
+    expect(screen.getByText("Solved in 2 tries")).toBeInTheDocument();
+    expect(document.getElementById("mXp")).toHaveTextContent("5");
+
+    // Share is visible in Classic
+    expect(screen.getByRole("button", { name: "Share" })).toBeInTheDocument();
+
+    // Share is hidden in Kids mode
+    fireEvent.click(screen.getByRole("button", { name: "Kids" }));
+    expect(screen.queryByRole("button", { name: "Share" })).not.toBeInTheDocument();
+  });
+
+  it("highlights and focuses the daily puzzle when opened with ?daily=1", () => {
+    window.history.replaceState({}, "", "/?daily=1");
+    render(<App />);
+    const dailyCard = screen.getByRole("region", { name: "Daily puzzle" });
+    expect(dailyCard).toHaveClass("daily--highlight");
+    expect(
+      screen.getByLabelText(/Your answer for today's daily puzzle/i),
+    ).toHaveFocus();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("normalizes daily puzzle guesses accurately", () => {
+    expect(isDailyGuessCorrect("42", "42")).toBe(true);
+    expect(isDailyGuessCorrect("5", "₹5")).toBe(true);
+    expect(isDailyGuessCorrect("5k", "₹5k")).toBe(true);
+    expect(isDailyGuessCorrect("9-7=2", "9 − 7 = 2")).toBe(true);
+    expect(isDailyGuessCorrect("yes", "YES")).toBe(true);
+    expect(isDailyGuessCorrect("90", "90°")).toBe(true);
+    expect(isDailyGuessCorrect("12", "13")).toBe(false);
   });
 
   it("renders all 6 units on the roadmap with current, upcoming, and completed states and no lock icons", () => {
