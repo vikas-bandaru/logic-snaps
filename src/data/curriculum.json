@@ -1,0 +1,180 @@
+{
+  "types_note": "mc: options + answer index. tf: answer true/false. num: numeric answer. order: steps listed in CORRECT order (shuffle when shown). match: pairs [left,right]. circuit: gate AND/OR/NOT with switches A,B (NOT uses A only); learner toggles switches until bulb is ON, any correct combo passes; 'target' may be 'off' to ask for bulb OFF. truth: gate AND/OR, learner fills output Yes/No for 4 rows of A,B. venn: items with region (left|right|both|neither) and labels.",
+  "units": [
+    {"id": 1, "title": "Patterns Around You", "emoji": "🔁", "lessons": [
+      {"title": "Number patterns", "questions": [
+        {"type": "num", "q": "🚌 A bus leaves at 7:00, 7:15, 7:30, 7:45… At what minute past 8 is the first bus after 8:00? (Type the minutes)", "answer": 0, "why": "Every 15 minutes: 7:45 + 15 = 8:00, so the bus is at 8:00 sharp (0 minutes past)."},
+        {"type": "num", "q": "🐷 Riya saves ₹10, then ₹20, then ₹40, then ₹80. What does she save next?", "answer": 160, "why": "Each amount doubles: 80 × 2 = 160."},
+        {"type": "mc", "q": "What comes next? 5, 10, 15, 20, …", "options": ["22", "25", "30", "21"], "answer": 1, "why": "Add 5 each time: 20 + 5 = 25."},
+        {"type": "mc", "q": "What comes next? 100, 90, 80, 70, …", "options": ["65", "60", "50", "69"], "answer": 1, "why": "Subtract 10 each time: 70 − 10 = 60."},
+        {"type": "tf", "q": "The pattern 3, 6, 9, 12 grows by 3 each step.", "answer": true, "why": "6−3, 9−6, 12−9 are all 3."}
+      ]},
+      {"title": "Growing gaps", "questions": [
+        {"type": "num", "q": "2, 6, 12, 20, 30, ? — what comes next?", "answer": 42, "why": "The gaps grow: +4, +6, +8, +10, so next is +12 → 42."},
+        {"type": "num", "q": "1, 2, 4, 7, 11, ? — what comes next?", "answer": 16, "why": "Gaps are +1, +2, +3, +4, so next is +5 → 16."},
+        {"type": "mc", "q": "🏃 You run 1 lap on day 1, 3 laps on day 2, 6 on day 3, 10 on day 4. Day 5?", "options": ["14", "15", "16", "12"], "answer": 1, "why": "You add one more lap each day: +2, +3, +4, then +5 → 15."},
+        {"type": "num", "q": "1, 4, 9, 16, ? — what comes next?", "answer": 25, "why": "These are 1×1, 2×2, 3×3, 4×4, so next is 5×5 = 25."},
+        {"type": "tf", "q": "In 2, 6, 12, 20 the gap between numbers stays the same.", "answer": false, "why": "Gaps are 4, 6, 8: they grow by 2 each time."}
+      ]},
+      {"title": "Picture patterns", "questions": [
+        {"type": "mc", "q": "🌞🌙🌞🌙🌞 … what comes next?", "options": ["🌞", "🌙", "⭐", "🌧️"], "answer": 1, "why": "Sun and moon take turns, so moon comes after sun."},
+        {"type": "order", "q": "🚦 Put a traffic light's cycle in order, starting from Red.", "steps": ["🔴 Red", "🟡 Amber", "🟢 Green"], "why": "Indian signals go Red → Amber (get ready) → Green, then back via Amber."},
+        {"type": "mc", "q": "🍎🍎🍌🍎🍎🍌🍎🍎 … next?", "options": ["🍎", "🍌", "🍇", "🍊"], "answer": 1, "why": "The block 🍎🍎🍌 repeats; after two apples comes a banana."},
+        {"type": "mc", "q": "Mon, Wed, Fri, Sun, … which day comes next?", "options": ["Mon", "Tue", "Wed", "Thu"], "answer": 1, "why": "Skip one day each time: Sun → skip Mon → Tue."},
+        {"type": "tf", "q": "▲■▲■▲ — the next shape is ■.", "answer": true, "why": "Triangle and square alternate."}
+      ]}
+    ]},
+    {"id": 2, "title": "Compare & Order", "emoji": "⚖️", "lessons": [
+      {"title": "Bigger, smaller, equal", "questions": [
+        {"type": "mc", "q": "🛒 Milk costs ₹32 at Shop A and ₹29 at Shop B. Which is cheaper?", "options": ["Shop A", "Shop B", "Same price"], "answer": 1, "why": "29 is less than 32, so Shop B is cheaper."},
+        {"type": "tf", "q": "₹250 is greater than ₹205.", "answer": true, "why": "Compare the tens: 50 > 05, so 250 > 205."},
+        {"type": "mc", "q": "Which is the same as half of ₹100?", "options": ["₹25", "₹50", "₹40", "₹10"], "answer": 1, "why": "100 ÷ 2 = 50."},
+        {"type": "tf", "q": "0.5 kg of rice is more than 400 g.", "answer": true, "why": "0.5 kg = 500 g, and 500 > 400."},
+        {"type": "mc", "q": "📱 Plan A: 1.5 GB/day. Plan B: 2 GB/day. Which gives more data in a day?", "options": ["Plan A", "Plan B", "Equal"], "answer": 1, "why": "2 GB > 1.5 GB."}
+      ]},
+      {"title": "Put things in order", "questions": [
+        {"type": "order", "q": "☀️ Order your morning routine.", "steps": ["Wake up", "Brush teeth", "Bath", "Breakfast", "Leave for college"], "why": "Each step depends on the one before; that is what an ordered sequence is."},
+        {"type": "order", "q": "Sort the marks from lowest to highest.", "steps": ["38", "54", "67", "81", "95"], "why": "Smallest first, then each next is bigger."},
+        {"type": "order", "q": "Sort from cheapest to most expensive.", "steps": ["Chai ₹15", "Samosa ₹20", "Dosa ₹60", "Biryani ₹220"], "why": "Compare the prices: 15 < 20 < 60 < 220."},
+        {"type": "mc", "q": "In a queue, Asha is ahead of Ben and Ben is ahead of Chitra. Who is last?", "options": ["Asha", "Ben", "Chitra"], "answer": 2, "why": "Asha → Ben → Chitra. Chitra is behind both."},
+        {"type": "tf", "q": "If A is taller than B and B is taller than C, then A is taller than C.", "answer": true, "why": "This chain rule (transitivity) always holds for 'taller than'."}
+      ]},
+      {"title": "Min, max and between", "questions": [
+        {"type": "mc", "q": "🛺 Auto fares quoted: ₹140, ₹120, ₹155, ₹130. Which is the cheapest?", "options": ["₹140", "₹120", "₹155", "₹130"], "answer": 1, "why": "The minimum of the four is 120."},
+        {"type": "tf", "q": "🎟️ Teen ticket is for ages 13 to 19. Is a 17-year-old allowed?", "answer": true, "why": "17 is at least 13 AND at most 19, so it is between."},
+        {"type": "tf", "q": "Is age 20 between 13 and 19?", "answer": false, "why": "20 is more than 19."},
+        {"type": "num", "q": "Scores: 45, 78, 62, 91, 59. What is the highest score?", "answer": 91, "why": "Scan each number and keep the biggest seen so far: 91."},
+        {"type": "num", "q": "Temperatures this week: 31, 29, 34, 28, 33 °C. What was the lowest?", "answer": 28, "why": "Keep the smallest seen so far: 28."}
+      ]}
+    ]},
+    {"id": 3, "title": "Yes / No Thinking", "emoji": "💡", "lessons": [
+      {"title": "Yes or No statements", "questions": [
+        {"type": "mc", "q": "Which of these can be answered only YES or NO?", "options": ["What time is it?", "Is it raining?", "How are you?", "Where is the bus?"], "answer": 1, "why": "A yes/no statement (a Boolean) is either true or false. 'Is it raining?' fits."},
+        {"type": "tf", "q": "'5 is greater than 3' is TRUE.", "answer": true, "why": "5 > 3, so the statement is TRUE (YES)."},
+        {"type": "tf", "q": "'A week has 8 days' is TRUE.", "answer": false, "why": "A week has 7 days, so the statement is FALSE (NO)."},
+        {"type": "match", "q": "Match each statement to YES or NO.", "pairs": [["The sun rises in the east", "YES"], ["10 is an odd number", "NO"], ["Water is wet", "YES"], ["₹50 > ₹100", "NO"]], "why": "Each statement has exactly one truth value."},
+        {"type": "tf", "q": "TRUE, YES and ON can all mean the same thing in logic.", "answer": true, "why": "They are just different names for the 'on' value: 1."}
+      ]},
+      {"title": "NOT: the opposite", "questions": [
+        {"type": "mc", "q": "The shop is open. What is 'NOT open'?", "options": ["YES", "NO"], "answer": 1, "why": "NOT flips the value: open = YES, so NOT open = NO."},
+        {"type": "tf", "q": "If 'hungry' is NO, then 'NOT hungry' is YES.", "answer": true, "why": "NOT turns NO into YES."},
+        {"type": "circuit", "gate": "NOT", "target": "on", "q": "💡 This bulb lights when switch A is NOT pressed. Make it light.", "why": "NOT inverts: the bulb is ON when A is OFF."},
+        {"type": "tf", "q": "NOT (NOT YES) is YES.", "answer": true, "why": "Flipping twice brings you back."},
+        {"type": "mc", "q": "'It is NOT a holiday' is TRUE. So is it a holiday?", "options": ["Yes, a holiday", "No, a working day"], "answer": 1, "why": "NOT holiday = TRUE means holiday = FALSE."}
+      ]},
+      {"title": "AND: both must be true", "questions": [
+        {"type": "tf", "q": "🏏 You can play cricket if homework is done AND it is not raining. Homework done, but it is raining. Can you play?", "answer": false, "why": "AND needs BOTH parts true. 'Not raining' is false, so the answer is NO."},
+        {"type": "circuit", "gate": "AND", "target": "on", "q": "💡 Two switches in a row (series). Make the bulb light.", "why": "In series, current flows only if A AND B are both ON."},
+        {"type": "mc", "q": "YES AND NO = ?", "options": ["YES", "NO"], "answer": 1, "why": "AND is YES only when both sides are YES."},
+        {"type": "tf", "q": "🏧 ATM gives cash if card is valid AND PIN is correct. Valid card, correct PIN. Cash?", "answer": true, "why": "Both are YES, so AND is YES."},
+        {"type": "circuit", "gate": "AND", "target": "off", "q": "💡 Series switches again. Now make the bulb stay OFF with at least one switch ON.", "why": "If either switch is OFF, AND is OFF."}
+      ]},
+      {"title": "OR: at least one", "questions": [
+        {"type": "tf", "q": "🎟️ Free entry if you are a student OR above 60. Ravi is 65 and not a student. Free?", "answer": true, "why": "OR needs at least ONE part true. Above 60 is true."},
+        {"type": "circuit", "gate": "OR", "target": "on", "q": "💡 Two switches side by side (parallel). Make the bulb light.", "why": "In parallel, current flows if A OR B (or both) is ON."},
+        {"type": "mc", "q": "NO OR NO = ?", "options": ["YES", "NO"], "answer": 1, "why": "OR is NO only when both sides are NO."},
+        {"type": "mc", "q": "YES OR NO = ?", "options": ["YES", "NO"], "answer": 0, "why": "One YES is enough for OR."},
+        {"type": "tf", "q": "☕ Chai is served if there is milk OR milk powder. There is neither. Chai?", "answer": false, "why": "Both parts are NO, so OR is NO."}
+      ]}
+    ]},
+    {"id": 4, "title": "Rules & Decisions", "emoji": "🧭", "lessons": [
+      {"title": "If … then", "questions": [
+        {"type": "mc", "q": "🚦 Rule: IF the signal is red THEN stop. The signal is red. What do you do?", "options": ["Go", "Stop", "Honk"], "answer": 1, "why": "The condition is true, so the THEN part happens."},
+        {"type": "mc", "q": "☕ Rule: IF milk is out THEN serve black tea. Milk is available. What happens?", "options": ["Black tea", "Rule doesn't apply: normal chai"], "answer": 1, "why": "The condition is false, so the THEN part is skipped."},
+        {"type": "tf", "q": "📱 IF battery < 20% THEN show a warning. Battery is 15%. Warning shown?", "answer": true, "why": "15 < 20 is TRUE, so the warning shows."},
+        {"type": "tf", "q": "IF it's Sunday THEN no college. Today is Monday, so we know for sure there is college.", "answer": false, "why": "The rule says nothing about other days. A rule only tells you what happens when its condition is true."},
+        {"type": "order", "q": "Put the decision steps in order.", "steps": ["Check the condition", "Is it YES?", "Do the THEN action", "Move on"], "why": "Every if-then checks first, acts only on YES, then continues."}
+      ]},
+      {"title": "If … else chains", "questions": [
+        {"type": "mc", "q": "📝 Grades: 90+ = A, 75–89 = B, 50–74 = C, below 50 = Retry. Score 82?", "options": ["A", "B", "C", "Retry"], "answer": 1, "why": "82 is not 90+, but it is in 75–89, so B."},
+        {"type": "mc", "q": "Same grade rules. Score 50?", "options": ["B", "C", "Retry"], "answer": 1, "why": "50 falls in 50–74, so C. Edges matter!"},
+        {"type": "mc", "q": "📶 IF data used > 2 GB THEN slow speed ELSE full speed. Used 1.2 GB. Speed?", "options": ["Slow", "Full"], "answer": 1, "why": "1.2 > 2 is false, so the ELSE branch runs."},
+        {"type": "order", "q": "Order the checks so a 95 gets an A (check the strictest first).", "steps": ["Is score ≥ 90? → A", "Else is score ≥ 75? → B", "Else is score ≥ 50? → C", "Else → Retry"], "why": "Check from highest to lowest so each score stops at the right band."},
+        {"type": "tf", "q": "In an if-else chain, more than one branch can run for the same input.", "answer": false, "why": "Only the first branch whose condition is YES runs."}
+      ]},
+      {"title": "Combining rules", "questions": [
+        {"type": "tf", "q": "🎬 Discount if (student OR senior) AND it's a weekday. A student on Saturday. Discount?", "answer": false, "why": "Student is YES, but weekday is NO, and AND needs both."},
+        {"type": "tf", "q": "🚇 Metro entry if you have a token OR a card, AND NOT carrying a banned item. Card, no banned item. Entry?", "answer": true, "why": "(NO OR YES) = YES; NOT banned = YES; YES AND YES = YES."},
+        {"type": "mc", "q": "NOT (YES AND NO) = ?", "options": ["YES", "NO"], "answer": 0, "why": "YES AND NO = NO, and NOT NO = YES."},
+        {"type": "mc", "q": "(YES OR NO) AND NO = ?", "options": ["YES", "NO"], "answer": 1, "why": "YES OR NO = YES, then YES AND NO = NO."},
+        {"type": "tf", "q": "'NOT (A OR B)' means the same as 'NOT A AND NOT B'.", "answer": true, "why": "This is De Morgan's law: neither A nor B."}
+      ]},
+      {"title": "Truth tables", "questions": [
+        {"type": "truth", "gate": "AND", "q": "Fill the table: bulb with switches A AND B in series.", "why": "AND is YES only in the YES-YES row."},
+        {"type": "truth", "gate": "OR", "q": "Fill the table: bulb with switches A OR B in parallel.", "why": "OR is NO only in the NO-NO row."},
+        {"type": "num", "q": "With 2 switches, how many ON/OFF combinations exist?", "answer": 4, "why": "2 × 2 = 4 rows."},
+        {"type": "num", "q": "With 3 switches, how many combinations exist?", "answer": 8, "why": "2 × 2 × 2 = 8."},
+        {"type": "tf", "q": "A truth table lists every possible input combination.", "answer": true, "why": "That is why it proves a rule completely."}
+      ]}
+    ]},
+    {"id": 5, "title": "Smart Counting & Money", "emoji": "💰", "lessons": [
+      {"title": "Bill splitting", "questions": [
+        {"type": "num", "q": "🍕 Pizza bill ₹840, split equally among 4 friends. Each pays?", "answer": 210, "why": "840 ÷ 4 = 210."},
+        {"type": "num", "q": "Bill ₹600 plus ₹60 tip, split among 3. Each pays?", "answer": 220, "why": "(600 + 60) ÷ 3 = 220."},
+        {"type": "num", "q": "You paid ₹500 for a ₹365 bill. How much change?", "answer": 135, "why": "500 − 365 = 135."},
+        {"type": "mc", "q": "Movie for 5 friends at ₹180 each. Total?", "options": ["₹800", "₹900", "₹950", "₹850"], "answer": 1, "why": "180 × 5 = 900."},
+        {"type": "num", "q": "Asha paid ₹300, Ben ₹100, both owe equally. How much should Ben give Asha?", "answer": 100, "why": "Total 400, each owes 200. Ben paid 100, so he gives Asha 100."}
+      ]},
+      {"title": "Trap puzzles", "questions": [
+        {"type": "num", "q": "🏏 A bat and a ball cost ₹110. The bat costs ₹100 more than the ball. Ball costs ₹?", "answer": 5, "why": "Ball 5 + bat 105 = 110, and 105 − 5 = 100. (₹10 is the trap: then the bat is only ₹90 more.)"},
+        {"type": "num", "q": "5 machines make 5 shirts in 5 minutes. How many minutes for 100 machines to make 100 shirts?", "answer": 5, "why": "Each machine makes 1 shirt in 5 minutes, so 100 machines make 100 shirts in 5 minutes."},
+        {"type": "num", "q": "A lily patch doubles every day and covers the lake on day 48. On which day was it half covered?", "answer": 47, "why": "It doubles daily, so the day before full it was half."},
+        {"type": "tf", "q": "If you overtake the person in 2nd place in a race, you are now 1st.", "answer": false, "why": "You take their place: 2nd."},
+        {"type": "num", "q": "How many months have 28 days?", "answer": 12, "why": "Every month has at least 28 days."}
+      ]},
+      {"title": "Counting choices", "questions": [
+        {"type": "num", "q": "👕 3 shirts and 2 pants. How many different outfits?", "answer": 6, "why": "Each shirt pairs with each pant: 3 × 2 = 6."},
+        {"type": "num", "q": "🍛 Thali: 2 curries, 3 breads, 2 sweets, choose one of each. How many combos?", "answer": 12, "why": "2 × 3 × 2 = 12."},
+        {"type": "num", "q": "A 2-digit lock uses digits 0–9. How many codes?", "answer": 100, "why": "10 × 10 = 100 (00 to 99)."},
+        {"type": "num", "q": "In how many orders can 3 friends stand in a line?", "answer": 6, "why": "3 × 2 × 1 = 6."},
+        {"type": "tf", "q": "Adding one more shirt to 3 shirts and 2 pants adds 2 new outfits.", "answer": true, "why": "The new shirt pairs with each of the 2 pants."}
+      ]},
+      {"title": "Groups and overlaps", "questions": [
+        {"type": "venn", "q": "Sort the friends: who likes Cricket, Football, Both, or Neither?", "labels": ["Cricket", "Football"], "items": [["Ravi: only cricket", "left"], ["Meena: only football", "right"], ["Arjun: both", "both"], ["Sana: neither", "neither"]], "why": "The overlap holds people in both groups; outside holds people in neither."},
+        {"type": "num", "q": "10 friends like cricket, 6 like football, 4 like both. How many like at least one?", "answer": 12, "why": "10 + 6 − 4 = 12. Subtract the overlap so you don't count it twice."},
+        {"type": "num", "q": "Class of 30: 18 take Music, 15 take Art, 8 take both. How many take neither?", "answer": 5, "why": "At least one = 18 + 15 − 8 = 25, so neither = 30 − 25 = 5."},
+        {"type": "mc", "q": "'Likes cricket AND football' is which part of the Venn diagram?", "options": ["Left only", "Right only", "The overlap", "Outside"], "answer": 2, "why": "AND = both circles at once = the overlap."},
+        {"type": "mc", "q": "'Likes cricket OR football' covers…", "options": ["Only the overlap", "Both circles fully", "Only outside"], "answer": 1, "why": "OR = anything inside either circle."}
+      ]}
+    ]},
+    {"id": 6, "title": "Step-by-Step Thinking", "emoji": "🧩", "lessons": [
+      {"title": "Steps in order", "questions": [
+        {"type": "order", "q": "☕ Make tea.", "steps": ["Boil water", "Add tea powder", "Add milk and sugar", "Boil again", "Strain into cup"], "why": "An algorithm is just clear steps in the right order."},
+        {"type": "order", "q": "🚆 Book a train ticket.", "steps": ["Open the app", "Enter from and to stations", "Pick date and train", "Add passenger details", "Pay", "Get ticket"], "why": "Later steps need information from earlier steps."},
+        {"type": "order", "q": "📞 Make a call.", "steps": ["Unlock phone", "Open contacts", "Choose a name", "Tap call"], "why": "Each step unlocks the next."},
+        {"type": "tf", "q": "Swapping 'Pay' and 'Pick train' in ticket booking still works.", "answer": false, "why": "You can't pay before you know what you're buying."},
+        {"type": "mc", "q": "What makes a good step-by-step instruction?", "options": ["Vague and short", "Clear, ordered, and complete", "Only the last step"], "answer": 1, "why": "Anyone (or any computer) can follow clear, ordered, complete steps."}
+      ]},
+      {"title": "Repeat until", "questions": [
+        {"type": "mc", "q": "🥛 'Keep stirring UNTIL the milk boils.' When do you stop?", "options": ["After 1 stir", "When the milk boils", "Never"], "answer": 1, "why": "A repeat-until loop stops as soon as its condition becomes YES."},
+        {"type": "num", "q": "🏃 Run laps of 400 m UNTIL you reach 2,000 m. How many laps?", "answer": 5, "why": "400 × 5 = 2000."},
+        {"type": "num", "q": "Start at ₹0, add ₹50 each day UNTIL you have ₹300. How many days?", "answer": 6, "why": "50 × 6 = 300."},
+        {"type": "tf", "q": "'Repeat UNTIL 2 + 2 = 5' will stop at some point.", "answer": false, "why": "The condition is never YES, so it loops forever. Always check a loop can end!"},
+        {"type": "num", "q": "Count down from 10, saying a number each time, until you reach 1. How many numbers do you say?", "answer": 10, "why": "10, 9, …, 1 is ten numbers."}
+      ]},
+      {"title": "Find the bug", "questions": [
+        {"type": "mc", "q": "🏧 ATM steps: 1 Insert card, 2 Take cash, 3 Enter PIN, 4 Enter amount. Which step is in the wrong place?", "options": ["Insert card", "Take cash", "Enter PIN", "Enter amount"], "answer": 1, "why": "You can't take cash before PIN and amount. 'Take cash' should be last."},
+        {"type": "mc", "q": "Tea steps: Boil water, Strain, Add tea powder, Pour. Bug?", "options": ["Strain is too early", "Boil water is wrong", "Pour is missing", "No bug"], "answer": 0, "why": "Straining before adding tea leaves nothing to strain."},
+        {"type": "mc", "q": "Rule: 'IF age > 18 THEN can vote.' An 18-year-old can't vote by this rule. Fix?", "options": ["age > 17", "age ≥ 18", "age < 18", "No fix needed"], "answer": 1, "why": "Voting is from 18, so the edge must be included: ≥ 18."},
+        {"type": "tf", "q": "'Repeat: add ₹10 UNTIL total = ₹55', starting at ₹0, stops correctly.", "answer": false, "why": "Totals go 10, 20, …, 50, 60: it skips 55 and never stops. Use 'total ≥ 55'."},
+        {"type": "order", "q": "Fix the order: plant a seed.", "steps": ["Dig a hole", "Put the seed in", "Cover with soil", "Water it"], "why": "Debugging is spotting the step that breaks the flow and moving it."}
+      ]},
+      {"title": "Boss challenge", "questions": [
+        {"type": "num", "q": "3, 7, 13, 21, 31, ? — next?", "answer": 43, "why": "Gaps +4, +6, +8, +10, so +12 → 43."},
+        {"type": "tf", "q": "NOT (YES OR NO) AND YES = YES", "answer": false, "why": "YES OR NO = YES; NOT YES = NO; NO AND YES = NO."},
+        {"type": "circuit", "gate": "OR", "target": "off", "q": "💡 Parallel switches. Make the bulb OFF.", "why": "OR is OFF only when both switches are OFF."},
+        {"type": "num", "q": "4 tops × 3 bottoms × 2 shoes. How many outfits?", "answer": 24, "why": "4 × 3 × 2 = 24."},
+        {"type": "mc", "q": "IF raining THEN take umbrella ELSE take cap. It's sunny. You take…", "options": ["Umbrella", "Cap", "Both"], "answer": 1, "why": "Raining is NO, so the ELSE branch runs."}
+      ]}
+    ]}
+  ],
+  "daily_puzzles": [
+    {"q": "2, 6, 12, 20, 30, ? ", "answer": "42"},
+    {"q": "Bat + ball = ₹110, bat is ₹100 more. Ball?", "answer": "₹5"},
+    {"q": "Move one matchstick: 5 + 7 = 2", "answer": "9 − 7 = 2"},
+    {"q": "1, 1, 2, 3, 5, 8, ?", "answer": "13"},
+    {"q": "NOT (NO AND YES) = ?", "answer": "YES"},
+    {"q": "How many handshakes if 4 people each shake hands once?", "answer": "6"},
+    {"q": "A clock shows 3:00. Angle between the hands?", "answer": "90°"}
+  ]
+}
