@@ -50,8 +50,8 @@
     {"id": 3, "title": "Yes / No Thinking", "emoji": "💡", "lessons": [
       {"title": "Yes or No statements", "questions": [
         {"type": "mc", "q": "Which of these can be answered only YES or NO?", "options": ["What time is it?", "Is it raining?", "How are you?", "Where is the bus?"], "answer": 1, "why": "A yes/no statement (a Boolean) is either true or false. 'Is it raining?' fits."},
-        {"type": "tf", "q": "'5 is greater than 3' is TRUE.", "answer": true, "why": "5 > 3, so the statement is TRUE (YES)."},
-        {"type": "tf", "q": "'A week has 8 days' is TRUE.", "answer": false, "why": "A week has 7 days, so the statement is FALSE (NO)."},
+        {"type": "tf", "q": "5 is greater than 3.", "answer": true, "why": "5 > 3, so this statement is TRUE (YES)."},
+        {"type": "tf", "q": "A week has 8 days.", "answer": false, "why": "A week has 7 days, so this statement is FALSE (NO)."},
         {"type": "match", "q": "Match each statement to YES or NO.", "pairs": [["The sun rises in the east", "YES"], ["10 is an odd number", "NO"], ["Water is wet", "YES"], ["₹50 > ₹100", "NO"]], "why": "Each statement has exactly one truth value."},
         {"type": "tf", "q": "TRUE, YES and ON can all mean the same thing in logic.", "answer": true, "why": "They are just different names for the 'on' value: 1."}
       ]},
