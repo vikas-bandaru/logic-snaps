@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
 import { ConfettiOverlay } from "./components/common/ConfettiOverlay";
 import { BottomTabs } from "./components/layout/BottomTabs";
@@ -195,6 +196,7 @@ export function App() {
       />
 
       <ConfettiOverlay active={showConfetti} />
+      <Analytics />
     </div>
   );
 }
