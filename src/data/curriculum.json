@@ -3,7 +3,7 @@
   "units": [
     {"id": 1, "title": "Patterns Around You", "emoji": "🔁", "lessons": [
       {"title": "Number patterns", "questions": [
-        {"type": "num", "q": "🚌 A bus leaves at 7:00, 7:15, 7:30, 7:45… At what minute past 8 is the first bus after 8:00? (Type the minutes)", "answer": 0, "why": "Every 15 minutes: 7:45 + 15 = 8:00, so the bus is at 8:00 sharp (0 minutes past)."},
+        {"type": "num", "q": "🚌 A bus leaves at 7:00, 7:15, 7:30, 7:45… At what minute past 8 is the first bus after 8:00? (Type the minutes)", "answer": 15, "why": "Every 15 minutes: 7:45 + 15 = 8:00, so the first bus after 8:00 leaves at 8:15 (15 minutes past)."},
         {"type": "num", "q": "🐷 Riya saves ₹10, then ₹20, then ₹40, then ₹80. What does she save next?", "answer": 160, "why": "Each amount doubles: 80 × 2 = 160."},
         {"type": "mc", "q": "What comes next? 5, 10, 15, 20, …", "options": ["22", "25", "30", "21"], "answer": 1, "why": "Add 5 each time: 20 + 5 = 25."},
         {"type": "mc", "q": "What comes next? 100, 90, 80, 70, …", "options": ["65", "60", "50", "69"], "answer": 1, "why": "Subtract 10 each time: 70 − 10 = 60."},

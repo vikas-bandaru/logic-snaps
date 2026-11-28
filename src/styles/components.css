@@ -162,6 +162,12 @@
     color: var(--pk);
   }
 
+  .meter.shield {
+    color: var(--ok);
+    background: color-mix(in oklab, var(--ok) 12%, var(--surf));
+    border-color: color-mix(in oklab, var(--ok) 40%, var(--line));
+  }
+
   /* Segmented native theme picker */
   .stylepick {
     display: flex;
@@ -865,8 +871,36 @@
   .q {
     font-size: 19px;
     font-weight: 600;
-    margin: 14px 0 16px;
+    margin: 14px 0 10px;
     line-height: 1.35;
+  }
+
+  .nudge-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .nudge-btn {
+    min-block-size: 34px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in oklab, var(--cy) 35%, var(--line));
+    background: color-mix(in oklab, var(--accsoft) 55%, var(--surf));
+    color: var(--cy);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .nudge-box {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--accsoft) 65%, var(--surf));
+    border: 1px solid color-mix(in oklab, var(--cy) 30%, var(--line));
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
   }
 
   .player-footer {
@@ -1309,6 +1343,10 @@
     letter-spacing: 2px;
   }
 
+  .practice-shield {
+    color: var(--ok) !important;
+  }
+
   .practice-stat small {
     font-size: 11.5px;
     color: var(--ink2);
@@ -1362,10 +1400,10 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    border-color: color-mix(in oklab, var(--warn) 45%, var(--line));
+    border-color: color-mix(in oklab, #d97706 45%, var(--line));
     background: linear-gradient(
       145deg,
-      color-mix(in oklab, var(--warn) 10%, var(--surf)),
+      color-mix(in oklab, #d97706 10%, var(--surf)),
       var(--surf)
     );
   }
@@ -1376,7 +1414,7 @@
   }
 
   .unit-pill--tricky {
-    background: color-mix(in oklab, var(--warn) 16%, transparent);
+    background: color-mix(in oklab, #d97706 16%, transparent);
     color: var(--ink);
   }
 

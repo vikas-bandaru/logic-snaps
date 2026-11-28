@@ -55,15 +55,16 @@ describe("Logic Snaps Learn", () => {
     // Classic framing
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/bus leaves at 7:00/i);
 
-    // Switch to Kids mid-lesson -> playful toy train framing, still answer 0
+    // Switch to Kids mid-lesson -> playful toy train framing, still answer 15
     fireEvent.click(screen.getByRole("button", { name: "Kids" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/toy train whistles/i);
 
-    // Switch to Grown-ups -> cron job framing, still answer 0
+    // Switch to Grown-ups -> cron job framing, still answer 15
     fireEvent.click(screen.getByRole("button", { name: "Grown-ups" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/cron job runs/i);
 
-    fireEvent.click(screen.getByRole("button", { name: "0" }));
+    fireEvent.click(screen.getByRole("button", { name: "1" }));
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
     fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
     expect(screen.getByText("✅ Correct!")).toBeInTheDocument();
   });
@@ -172,8 +173,9 @@ describe("Logic Snaps Learn", () => {
     const firstLessonBtn = screen.getByRole("button", { name: /Number patterns/i });
     fireEvent.click(firstLessonBtn);
 
-    // Q1: answer 0
-    fireEvent.click(screen.getByRole("button", { name: "0" }));
+    // Q1: answer 15
+    fireEvent.click(screen.getByRole("button", { name: "1" }));
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
     fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
     expect(screen.getByText("✅ Correct!")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "CONTINUE" }));
@@ -314,7 +316,8 @@ describe("Logic Snaps Learn", () => {
     fireEvent.click(screen.getByRole("button", { name: /Clear 1 tricky puzzle/i }));
 
     expect(screen.getByText(/Tricky Snaps · puzzle 1 of 1/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "0" }));
+    fireEvent.click(screen.getByRole("button", { name: "1" }));
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
     fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
     expect(screen.getByText("✅ Correct!")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "CONTINUE" }));
@@ -335,6 +338,81 @@ describe("Logic Snaps Learn", () => {
     const navFinal = screen.getByRole("navigation", { name: "Primary" });
     fireEvent.click(within(navFinal).getByRole("button", { name: /Practice/i }));
     expect(screen.getByText("Vault clear")).toBeInTheDocument();
+  });
+
+  it("shows a spoiler-free nudge toggle in LessonPlayer and resets it on next puzzle", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Number patterns/i }));
+
+    const nudgeBtn = screen.getByRole("button", { name: /Need a nudge\?/i });
+    expect(nudgeBtn).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("note")).toBeNull();
+
+    fireEvent.click(nudgeBtn);
+    expect(screen.getByRole("button", { name: /Hide nudge/i })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(screen.getByRole("note")).toHaveTextContent(/Nudge:/i);
+
+    // Switching to Kids switches the button & label to Hint
+    fireEvent.click(screen.getByRole("button", { name: "Kids" }));
+    expect(screen.getByRole("button", { name: /Hide hint/i })).toBeInTheDocument();
+    expect(screen.getByRole("note")).toHaveTextContent(/Hint:/i);
+    fireEvent.click(screen.getByRole("button", { name: /Hide hint/i }));
+    expect(screen.getByRole("button", { name: /Need a hint\?/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Classic" }));
+
+    // Solve Q1 (15) and advance -> nudge resets to closed on Q2
+    fireEvent.click(screen.getByRole("button", { name: "1" }));
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
+    fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
+    fireEvent.click(screen.getByRole("button", { name: "CONTINUE" }));
+
+    expect(screen.getByRole("button", { name: /Need a nudge\?/i })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(screen.queryByRole("note")).toBeNull();
+  });
+
+  it("enables Kids Shield Mode with unlimited tries and zero heart lockouts", () => {
+    localStorage.setItem(
+      PROGRESS_STORAGE_KEY,
+      JSON.stringify({
+        xp: 0,
+        streak: 0,
+        hearts: 0,
+        done: {},
+        day: getTodayKey(),
+        todayXp: 0,
+      }),
+    );
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Kids" }));
+
+    // TopBar shows Kids Shield instead of hearts
+    expect(screen.getByLabelText("Kids Shield: unlimited tries")).toBeInTheDocument();
+
+    // Practice view shows Kids Shield active
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    fireEvent.click(within(nav).getByRole("button", { name: /Practice/i }));
+    expect(screen.getByText("Kids Shield active · zero lockouts")).toBeInTheDocument();
+
+    // Starting a lesson with 0 hearts succeeds without OutOfHeartsDialog in Kids mode
+    fireEvent.click(within(nav).getByRole("button", { name: /Learn/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Number patterns/i }));
+    expect(screen.queryByRole("heading", { name: "Out of hearts!" })).toBeNull();
+    expect(screen.getAllByLabelText("Kids Shield: unlimited tries")).toHaveLength(2);
+
+    // Missing a puzzle keeps the learner in the lesson with zero lockout
+    fireEvent.click(screen.getByRole("button", { name: "9" }));
+    fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
+    expect(screen.getByText("❌ Not quite")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "GOT IT" }));
+    expect(screen.queryByRole("heading", { name: "Out of hearts" })).toBeNull();
+    expect(screen.getByText(/Number patterns · puzzle 2 of 6/i)).toBeInTheDocument();
   });
 });
 
