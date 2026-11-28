@@ -25,10 +25,17 @@ import {
   buildUnitPracticeQuestions,
   getFirstOpenLessonKey,
 } from "./utils/curriculum";
+import { getTodayKey } from "./utils/date";
+
+function hasDailyQueryFlag(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("daily") === "1";
+}
 
 export function App() {
   const { theme, setTheme } = useTheme();
-  const { progress, loseHeart, recordCompletion } = useProgress();
+  const { progress, loseHeart, recordCompletion, recordDailySolve } = useProgress();
+  const [highlightDaily] = useState(hasDailyQueryFlag);
 
   const [activeTab, setActiveTab] = useState<TabId>("learn");
   const [view, setView] = useState<AppView>("learn");
@@ -150,7 +157,11 @@ export function App() {
         {view === "learn" && (
           <LearnView
             theme={theme}
+            streak={progress.streak}
             done={progress.done}
+            dailySolvedAttempts={progress.dailySolved?.[getTodayKey()]}
+            highlightDaily={highlightDaily}
+            onSolveDaily={recordDailySolve}
             onStartLesson={handleStartLesson}
           />
         )}

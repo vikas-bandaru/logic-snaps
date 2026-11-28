@@ -117,6 +117,42 @@ export function getDailyPuzzleIndex(puzzleCount: number, dateKey: string): numbe
   return Math.floor(Date.parse(dateKey) / 864e5) % puzzleCount;
 }
 
+function normalizeDailyAnswer(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[−–—]/g, "-")
+    .replace(/[₹°]/g, "")
+    .replace(/\s+/g, "");
+}
+
+export function isDailyGuessCorrect(guess: string, expected: string): boolean {
+  const normalizedGuess = normalizeDailyAnswer(guess);
+  if (!normalizedGuess) return false;
+
+  const normalizedExpected = normalizeDailyAnswer(expected);
+  if (normalizedGuess === normalizedExpected) return true;
+
+  if (normalizedExpected === "yes" && normalizedGuess === "true") return true;
+  if (normalizedExpected === "no" && normalizedGuess === "false") return true;
+
+  // Handle "₹5k" when user enters "5k" (covered above) or "5"
+  if (normalizedExpected.endsWith("k") && normalizedGuess === normalizedExpected.slice(0, -1)) {
+    return true;
+  }
+
+  return false;
+}
+
+export function buildDailyShareText(params: {
+  puzzleNumber: number;
+  attempts: number;
+  streak: number;
+}): string {
+  const tryLabel = params.attempts === 1 ? "try" : "tries";
+  return `🧠 Logic Snaps · Daily #${params.puzzleNumber} · Solved in ${params.attempts} ${tryLabel} · 🔥 ${params.streak}\nhttps://logic-snaps.vercel.app/?daily=1`;
+}
+
 export function formatHearts(hearts: number, maxHearts: number = 5): string {
   const clamped = Math.max(0, Math.min(maxHearts, hearts));
   return "♥".repeat(clamped) + "♡".repeat(maxHearts - clamped);

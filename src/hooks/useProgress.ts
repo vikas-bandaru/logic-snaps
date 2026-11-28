@@ -5,6 +5,7 @@ import { getTodayKey, getYesterdayKey } from "../utils/date";
 export const PROGRESS_STORAGE_KEY = "logic-snaps-v1";
 export const MAX_HEARTS = 5;
 export const DAILY_XP_GOAL = 30;
+export const DAILY_PUZZLE_XP = 5;
 
 function createInitialProgress(): UserProgress {
   const today = getTodayKey();
@@ -16,6 +17,7 @@ function createInitialProgress(): UserProgress {
     done: {},
     day: "",
     todayXp: 0,
+    dailySolved: {},
   };
 
   try {
@@ -87,9 +89,31 @@ export function useProgress() {
     [progress],
   );
 
+  const recordDailySolve = useCallback((attempts: number) => {
+    const today = getTodayKey();
+    setProgress((prev) => {
+      if (prev.dailySolved?.[today]) {
+        return prev;
+      }
+      const computedStreak = getNextStreak(prev, today);
+      return {
+        ...prev,
+        xp: prev.xp + DAILY_PUZZLE_XP,
+        todayXp: prev.todayXp + DAILY_PUZZLE_XP,
+        streak: computedStreak,
+        lastPlay: today,
+        dailySolved: {
+          ...(prev.dailySolved ?? {}),
+          [today]: Math.max(1, attempts),
+        },
+      };
+    });
+  }, []);
+
   return {
     progress,
     loseHeart,
     recordCompletion,
+    recordDailySolve,
   } as const;
 }
