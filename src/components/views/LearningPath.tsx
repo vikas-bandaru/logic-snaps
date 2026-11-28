@@ -7,12 +7,17 @@ import {
 
 interface LearningPathProps {
   done: Record<string, boolean>;
+  devUnlockAll?: boolean;
   onStartLesson: (unitIndex: number, lessonIndex: number, key: string) => void;
 }
 
 type UnitState = "completed" | "current" | "upcoming";
 
-export function LearningPath({ done, onStartLesson }: LearningPathProps) {
+export function LearningPath({
+  done,
+  devUnlockAll = false,
+  onStartLesson,
+}: LearningPathProps) {
   const openKey = getFirstOpenLessonKey(UNITS, done);
   const openUnitIndex = openKey ? Number(openKey.split("-")[0]) : -1;
 
@@ -38,9 +43,9 @@ export function LearningPath({ done, onStartLesson }: LearningPathProps) {
         return (
           <article
             key={unit.id}
-            className={`unit-card unit-card--${unitState}`}
+            className={`unit-card unit-card--${unitState} ${devUnlockAll ? "unit-card--dev" : ""}`}
             data-unit-state={unitState}
-            aria-disabled={unitState === "upcoming" ? "true" : undefined}
+            aria-disabled={!devUnlockAll && unitState === "upcoming" ? "true" : undefined}
           >
             <div className="unit-rail" aria-hidden="true">
               <span className="unit-badge-dot">
@@ -78,12 +83,14 @@ export function LearningPath({ done, onStartLesson }: LearningPathProps) {
                   const key = lessonKey(unitIndex, lessonIndex);
                   const isDone = Boolean(done[key]);
                   const isCurrent = key === openKey;
-                  const isDisabled = !isDone && !isCurrent;
+                  const isDisabled = !devUnlockAll && !isDone && !isCurrent;
                   const statusText = isDone
                     ? "complete"
                     : isCurrent
                       ? "start now"
-                      : "locked";
+                      : devUnlockAll
+                        ? "dev unlocked"
+                        : "locked";
 
                   return (
                     <div
