@@ -6,8 +6,8 @@ interface ThemePickerProps {
 }
 
 const THEME_OPTIONS: readonly { id: ThemeId; label: string }[] = [
-  { id: "classic", label: "Classic" },
   { id: "kids", label: "Kids" },
+  { id: "classic", label: "Classic" },
   { id: "grown", label: "Grown-ups" },
 ];
 

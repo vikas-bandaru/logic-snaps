@@ -19,8 +19,16 @@ describe("Logic Snaps Learn", () => {
     cleanup();
   });
 
-  it("persists theme switching across Classic, Kids, and Grown-ups", () => {
+  it("persists theme switching across Kids, Classic, and Grown-ups in order", () => {
     render(<App />);
+    const styleGroup = screen.getByRole("group", { name: "Choose your style" });
+    const styleButtons = within(styleGroup).getAllByRole("button");
+    expect(styleButtons.map((b) => b.textContent)).toEqual([
+      "Kids",
+      "Classic",
+      "Grown-ups",
+    ]);
+
     const kidsBtn = screen.getByRole("button", { name: "Kids" });
     fireEvent.click(kidsBtn);
     expect(document.documentElement.getAttribute("data-theme")).toBe("kids");
