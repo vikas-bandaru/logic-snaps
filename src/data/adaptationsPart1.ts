@@ -7,12 +7,12 @@ export const ADAPTATIONS_PART_1: Record<
   // Unit 1 · Lesson 0: Number patterns
   "0-0-0": {
     kids: {
-      q: "🚂 The toy train whistles at 7:00, 7:15, 7:30, 7:45… How many minutes past 8 is the next whistle?",
-      why: "Add 15 minutes each time: 7:45 + 15 = 8:00 sharp, which is 0 minutes past 8!",
+      q: "🚂 The toy train whistles at 7:00, 7:15, 7:30, 7:45, 8:00… How many minutes past 8 is the first whistle after 8:00?",
+      why: "Add 15 minutes each time: after 8:00 comes 8:15, which is 15 minutes past 8!",
     },
     grown: {
-      q: "🕒 A cron job runs every 15 minutes: 7:00, 7:15, 7:30, 7:45… At what minute past 8:00 does the next run trigger?",
-      why: "A 15-minute interval from 7:45 lands at 8:00:00 — minute 0 of the 8 o'clock hour.",
+      q: "🕒 A cron job runs every 15 minutes: 7:00, 7:15, 7:30, 7:45, 8:00… At what minute past 8:00 does the next run trigger?",
+      why: "A 15-minute interval after 8:00 triggers at 8:15:00 — 15 minutes past the hour.",
     },
   },
   "0-0-1": {

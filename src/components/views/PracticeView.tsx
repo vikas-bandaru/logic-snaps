@@ -1,6 +1,6 @@
 import { UNITS } from "../../data/curriculum";
 import { MAX_HEARTS } from "../../hooks/useProgress";
-import type { UserProgress } from "../../types/curriculum";
+import type { ThemeId, UserProgress } from "../../types/curriculum";
 import {
   formatHearts,
   getFirstOpenLessonKey,
@@ -11,6 +11,7 @@ import {
 } from "../../utils/curriculum";
 
 interface PracticeViewProps {
+  theme: ThemeId;
   progress: UserProgress;
   onStartPractice: () => void;
   onStartTrickyPractice: () => void;
@@ -18,6 +19,7 @@ interface PracticeViewProps {
 }
 
 export function PracticeView({
+  theme,
   progress,
   onStartPractice,
   onStartTrickyPractice,
@@ -27,6 +29,7 @@ export function PracticeView({
   const openKey = getFirstOpenLessonKey(UNITS, progress.done);
   const heartsNeeded = MAX_HEARTS - progress.hearts;
   const trickyCount = getTrickyQuestions(UNITS, progress.trickyIds ?? []).length;
+  const isKidsShield = theme === "kids";
 
   return (
     <section className="view view--practice" id="vPractice">
@@ -40,15 +43,34 @@ export function PracticeView({
       {/* Status strip */}
       <div className="practice-stats">
         <div className="practice-stat">
-          <span className="practice-stat-lbl">Hearts</span>
-          <strong className="practice-hearts" aria-label={`${progress.hearts} of ${MAX_HEARTS} hearts`}>
-            {formatHearts(progress.hearts, MAX_HEARTS)}
-          </strong>
-          <small>
-            {heartsNeeded === 0
-              ? "Full hearts"
-              : `${heartsNeeded} missing · finish a set to refill`}
-          </small>
+          <span className="practice-stat-lbl">
+            {isKidsShield ? "Kids Shield" : "Hearts"}
+          </span>
+          {isKidsShield ? (
+            <>
+              <strong
+                className="practice-shield"
+                aria-label="Kids Shield: unlimited tries"
+              >
+                🛡️ Unlimited
+              </strong>
+              <small>Kids Shield active · zero lockouts</small>
+            </>
+          ) : (
+            <>
+              <strong
+                className="practice-hearts"
+                aria-label={`${progress.hearts} of ${MAX_HEARTS} hearts`}
+              >
+                {formatHearts(progress.hearts, MAX_HEARTS)}
+              </strong>
+              <small>
+                {heartsNeeded === 0
+                  ? "Full hearts"
+                  : `${heartsNeeded} missing · finish a set to refill`}
+              </small>
+            </>
+          )}
         </div>
         <div className="practice-stat">
           <span className="practice-stat-lbl">Unlocked pool</span>

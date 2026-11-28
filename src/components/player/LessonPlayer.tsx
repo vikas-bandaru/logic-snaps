@@ -3,6 +3,7 @@ import { adaptQuestion } from "../../data/themeAdaptations";
 import { MAX_HEARTS } from "../../hooks/useProgress";
 import type { LessonContext, Question, ThemeId } from "../../types/curriculum";
 import { formatHearts } from "../../utils/curriculum";
+import { getQuestionNudge } from "../../utils/nudge";
 import { FeedbackSheet } from "./FeedbackSheet";
 import { QuestionRenderer } from "./questions/QuestionRenderer";
 
@@ -40,11 +41,19 @@ export function LessonPlayer({
   const [sheetOpen, setSheetOpen] = useState(false);
   const [lastOutcome, setLastOutcome] = useState(true);
   const [heartsRemaining, setHeartsRemaining] = useState(hearts);
+  const [nudgeOpen, setNudgeOpen] = useState(false);
+
+  const isKidsShield = theme === "kids";
+  const losesHearts = context.costHearts && !isKidsShield;
 
   const rawQuestion = queue[questionIndex];
   const currentQuestion = useMemo(
     () => (rawQuestion ? adaptQuestion(rawQuestion, theme) : undefined),
     [rawQuestion, theme],
+  );
+  const nudgeText = useMemo(
+    () => (currentQuestion ? getQuestionNudge(currentQuestion, theme) : ""),
+    [currentQuestion, theme],
   );
 
   useEffect(() => {
@@ -76,7 +85,7 @@ export function LessonPlayer({
       if (rawQuestion.id) {
         onMissQuestion?.(rawQuestion.id);
       }
-      if (context.costHearts) {
+      if (losesHearts) {
         setHeartsRemaining((prev) => Math.max(0, prev - 1));
         onLoseHeart();
       }
@@ -88,7 +97,7 @@ export function LessonPlayer({
 
   const handleNext = () => {
     setSheetOpen(false);
-    if (context.costHearts && heartsRemaining === 0) {
+    if (losesHearts && heartsRemaining === 0) {
       onFinish({ won: false, asked, right });
       return;
     }
@@ -100,6 +109,7 @@ export function LessonPlayer({
       setQuestionIndex(nextIndex);
       setLocked(false);
       setAnswerCorrect(null);
+      setNudgeOpen(false);
     }
   };
 
@@ -127,13 +137,23 @@ export function LessonPlayer({
           >
             <div className="fill" id="pfill" style={{ width: `${progressPct}%` }} />
           </div>
-          <span
-            className="meter h"
-            id="pHearts"
-            aria-label={`Hearts: ${heartsRemaining} of ${MAX_HEARTS}`}
-          >
-            {formatHearts(heartsRemaining, MAX_HEARTS)}
-          </span>
+          {isKidsShield ? (
+            <span
+              className="meter shield"
+              id="pHearts"
+              aria-label="Kids Shield: unlimited tries"
+            >
+              🛡️ Shield
+            </span>
+          ) : (
+            <span
+              className="meter h"
+              id="pHearts"
+              aria-label={`Hearts: ${heartsRemaining} of ${MAX_HEARTS}`}
+            >
+              {formatHearts(heartsRemaining, MAX_HEARTS)}
+            </span>
+          )}
         </div>
 
         <div className="view player-body">
@@ -143,6 +163,27 @@ export function LessonPlayer({
           <h1 className="q" id="pQ">
             {currentQuestion.q}
           </h1>
+          <div className="nudge-row">
+            <button
+              type="button"
+              className="nudge-btn"
+              aria-expanded={nudgeOpen}
+              onClick={() => setNudgeOpen((prev) => !prev)}
+            >
+              {nudgeOpen
+                ? isKidsShield
+                  ? "Hide hint"
+                  : "Hide nudge"
+                : isKidsShield
+                  ? "💡 Need a hint?"
+                  : "💡 Need a nudge?"}
+            </button>
+          </div>
+          {nudgeOpen && (
+            <p className="nudge-box" role="note">
+              {nudgeText}
+            </p>
+          )}
           <div id="pBody">
             <QuestionRenderer
               key={`${questionIndex}-${theme}-${currentQuestion.q}`}
