@@ -112,6 +112,8 @@ export interface Curriculum {
   daily_puzzles: DailyPuzzle[];
 }
 
+export type DailyXpGoal = 15 | 30 | 50;
+
 export interface UserProgress {
   xp: number;
   streak: number;
@@ -122,6 +124,10 @@ export interface UserProgress {
   lastPlay?: string;
   dailySolved?: Record<string, number>;
   trickyIds?: string[];
+  dailyGoal?: DailyXpGoal;
+  streakShields?: number;
+  shieldProtectedDay?: string;
+  lastShieldDay?: string;
 }
 
 export interface LessonContext {

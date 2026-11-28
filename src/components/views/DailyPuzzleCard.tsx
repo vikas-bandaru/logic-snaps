@@ -10,6 +10,16 @@ import {
 } from "../../utils/curriculum";
 import { getTodayKey } from "../../utils/date";
 
+const DAILY_TOPICS = [
+  "Sequence",
+  "Price Trap",
+  "Matchstick",
+  "Fibonacci",
+  "Logic Gate",
+  "Handshakes",
+  "Clock Angle",
+];
+
 interface DailyPuzzleCardProps {
   theme: ThemeId;
   streak: number;
@@ -35,6 +45,8 @@ export function DailyPuzzleCard({
 
   const todayKey = getTodayKey();
   const puzzleIndex = getDailyPuzzleIndex(DAILY_PUZZLES.length, todayKey);
+  const nextIndex = (puzzleIndex + 1) % DAILY_PUZZLES.length;
+  const nextTopic = DAILY_TOPICS[nextIndex] ?? "Logic";
   const puzzle = adaptDailyPuzzle(puzzleIndex, DAILY_PUZZLES[puzzleIndex], theme);
   const isSolved = typeof solvedAttempts === "number" && solvedAttempts > 0;
 
@@ -137,6 +149,12 @@ export function DailyPuzzleCard({
             puzzle.q
           )}
         </p>
+
+        {isSolved && (
+          <p className="daily-teaser">
+            🔮 Up tomorrow: Daily #{nextIndex + 1} ({nextTopic})
+          </p>
+        )}
 
         {!isSolved && !revealed && (
           <form className="daily-form" onSubmit={handleSubmit}>

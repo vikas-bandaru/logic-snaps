@@ -1,17 +1,26 @@
 import { UNITS } from "../../data/curriculum";
-import { DAILY_XP_GOAL } from "../../hooks/useProgress";
-import type { UserProgress } from "../../types/curriculum";
+import {
+  DAILY_XP_GOAL,
+  DAILY_XP_GOAL_OPTIONS,
+  MAX_STREAK_SHIELDS,
+} from "../../hooks/useProgress";
+import type { DailyXpGoal, UserProgress } from "../../types/curriculum";
 import { isUnitDone } from "../../utils/curriculum";
+import { getTodayKey } from "../../utils/date";
 
 interface BadgesViewProps {
   progress: UserProgress;
+  onSetDailyGoal: (goal: DailyXpGoal) => void;
 }
 
 const RING_CIRCUMFERENCE = 264;
 
-export function BadgesView({ progress }: BadgesViewProps) {
+export function BadgesView({ progress, onSetDailyGoal }: BadgesViewProps) {
+  const dailyGoal = progress.dailyGoal ?? DAILY_XP_GOAL;
+  const shields = progress.streakShields ?? 0;
+  const shieldProtectedToday = progress.shieldProtectedDay === getTodayKey();
   const level = Math.floor(progress.xp / 100) + 1;
-  const pct = Math.min(100, Math.round((progress.todayXp / DAILY_XP_GOAL) * 100));
+  const pct = Math.min(100, Math.round((progress.todayXp / dailyGoal) * 100));
   const strokeDashoffset = RING_CIRCUMFERENCE - (RING_CIRCUMFERENCE * pct) / 100;
 
   return (
@@ -60,15 +69,41 @@ export function BadgesView({ progress }: BadgesViewProps) {
             {pct}%
           </text>
         </svg>
-        <div>
-          <h2 className="card-title">Daily goal · {DAILY_XP_GOAL} XP</h2>
+        <div className="goal-meta">
+          <h2 className="card-title">Daily goal · {dailyGoal} XP</h2>
           <p className="muted small card-meta" id="goalLine">
-            {progress.todayXp} of {DAILY_XP_GOAL} XP today
+            {progress.todayXp} of {dailyGoal} XP today
           </p>
           <p className="muted small card-meta-sub" id="levelLine">
             Level {level} · {progress.xp} XP total · {progress.xp % 100}/100 to next
           </p>
+          <div className="goal-picker" role="group" aria-label="Daily XP goal">
+            {DAILY_XP_GOAL_OPTIONS.map((goal) => (
+              <button
+                key={goal}
+                type="button"
+                className="goal-chip"
+                aria-pressed={dailyGoal === goal}
+                onClick={() => onSetDailyGoal(goal)}
+              >
+                {goal} XP
+              </button>
+            ))}
+          </div>
         </div>
+      </div>
+      <div className="card card-spaced shield-card">
+        <div className="practice-hero-top">
+          <h2 className="card-title">Streak Shields</h2>
+          <span className="unit-pill unit-pill--shield">
+            🛡️ {shields}/{MAX_STREAK_SHIELDS}
+          </span>
+        </div>
+        <p className="muted small card-meta">
+          {shieldProtectedToday
+            ? "Your Streak Shield protected your streak after a missed day!"
+            : "Hit your daily XP goal to earn a Streak Shield (max 2). It automatically protects your streak if you miss a day."}
+        </p>
       </div>
       <div className="card">
         <h2 className="card-title">Unit badges</h2>

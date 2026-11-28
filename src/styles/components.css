@@ -506,6 +506,13 @@
     color: var(--pk) !important;
   }
 
+  .daily-teaser {
+    margin: 5px 0 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 600;
+    color: var(--ink2) !important;
+  }
+
   /* Single-screen 6-unit Roadmap */
   .roadmap {
     display: flex;
@@ -1716,6 +1723,41 @@
 
   .ring svg {
     flex: 0 0 96px;
+  }
+
+  .goal-meta {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .goal-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .goal-chip {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    min-block-size: 30px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surf);
+    color: var(--ink2);
+  }
+
+  .goal-chip[aria-pressed="true"] {
+    background: var(--cy);
+    border-color: var(--cy);
+    color: #fff;
+  }
+
+  .unit-pill--shield {
+    background: color-mix(in oklab, var(--ok) 15%, var(--surf));
+    color: var(--ok);
   }
 
   .badges {

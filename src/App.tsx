@@ -46,6 +46,7 @@ export function App() {
     loseHeart,
     recordMissedPuzzle,
     clearTrickyPuzzle,
+    setDailyGoal,
     recordCompletion,
     recordDailySolve,
   } = useProgress();
@@ -208,7 +209,9 @@ export function App() {
             onStartUnitPractice={handleStartUnitPractice}
           />
         )}
-        {view === "badges" && <BadgesView progress={progress} />}
+        {view === "badges" && (
+          <BadgesView progress={progress} onSetDailyGoal={setDailyGoal} />
+        )}
         {view === "play" && lessonContext && (
           <LessonPlayer
             key={sessionId}
