@@ -9,6 +9,9 @@ interface LearnViewProps {
   done: Record<string, boolean>;
   dailySolvedAttempts?: number;
   highlightDaily?: boolean;
+  canUseDevMode?: boolean;
+  devUnlockAll?: boolean;
+  onToggleDevUnlock?: () => void;
   onSolveDaily: (attempts: number) => void;
   onStartLesson: (unitIndex: number, lessonIndex: number, key: string) => void;
 }
@@ -19,6 +22,9 @@ export function LearnView({
   done,
   dailySolvedAttempts,
   highlightDaily,
+  canUseDevMode = false,
+  devUnlockAll = false,
+  onToggleDevUnlock,
   onSolveDaily,
   onStartLesson,
 }: LearnViewProps) {
@@ -29,9 +35,21 @@ export function LearnView({
     <section className="view view--learn" id="vLearn">
       <div className="roadmap-header">
         <h1>Your Roadmap</h1>
-        <span className="roadmap-count">
-          {completedLessons}/{totalLessons} snaps
-        </span>
+        <div className="roadmap-actions">
+          {canUseDevMode && onToggleDevUnlock && (
+            <button
+              type="button"
+              className={`dev-unlock-btn ${devUnlockAll ? "dev-unlock-btn--on" : ""}`}
+              aria-pressed={devUnlockAll}
+              onClick={onToggleDevUnlock}
+            >
+              {devUnlockAll ? "🧪 Dev: Unlocked" : "🧪 Dev: Unlock all"}
+            </button>
+          )}
+          <span className="roadmap-count">
+            {completedLessons}/{totalLessons} snaps
+          </span>
+        </div>
       </div>
       <DailyPuzzleCard
         theme={theme}
@@ -40,7 +58,11 @@ export function LearnView({
         highlightOnMount={highlightDaily}
         onSolve={onSolveDaily}
       />
-      <LearningPath done={done} onStartLesson={onStartLesson} />
+      <LearningPath
+        done={done}
+        devUnlockAll={devUnlockAll}
+        onStartLesson={onStartLesson}
+      />
     </section>
   );
 }

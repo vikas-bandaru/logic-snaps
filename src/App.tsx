@@ -25,12 +25,18 @@ import {
   buildUnitPracticeQuestions,
   getFirstOpenLessonKey,
   getTrickyQuestions,
+  shuffle,
 } from "./utils/curriculum";
 import { getTodayKey } from "./utils/date";
 
 function hasDailyQueryFlag(): boolean {
   if (typeof window === "undefined") return false;
   return new URLSearchParams(window.location.search).get("daily") === "1";
+}
+
+function hasDevQueryFlag(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("dev") === "1";
 }
 
 export function App() {
@@ -44,6 +50,8 @@ export function App() {
     recordDailySolve,
   } = useProgress();
   const [highlightDaily] = useState(hasDailyQueryFlag);
+  const canUseDevMode = import.meta.env.DEV || hasDevQueryFlag();
+  const [devUnlockAll, setDevUnlockAll] = useState(false);
 
   const [activeTab, setActiveTab] = useState<TabId>("learn");
   const [view, setView] = useState<AppView>("learn");
@@ -82,7 +90,7 @@ export function App() {
     costHearts: boolean,
     mode: LessonContext["mode"] = key ? "lesson" : "practice",
   ) => {
-    if (costHearts && theme !== "kids" && progress.hearts <= 0) {
+    if (costHearts && theme !== "kids" && !devUnlockAll && progress.hearts <= 0) {
       setHeartsDialogOpen(true);
       return;
     }
@@ -114,13 +122,15 @@ export function App() {
     const unit = UNITS[unitIndex];
     if (!unit) return;
     const openKey = getFirstOpenLessonKey(UNITS, progress.done);
-    const unitQuestions = buildUnitPracticeQuestions(
-      unit,
-      unitIndex,
-      progress.done,
-      openKey,
-      5,
-    );
+    const unitQuestions = devUnlockAll
+      ? shuffle(unit.lessons.flatMap((lesson) => lesson.questions)).slice(0, 5)
+      : buildUnitPracticeQuestions(
+          unit,
+          unitIndex,
+          progress.done,
+          openKey,
+          5,
+        );
     if (unitQuestions.length === 0) return;
     startSession(unitQuestions, `Unit ${unit.id} Drill`, null, false);
   };
@@ -181,6 +191,9 @@ export function App() {
             done={progress.done}
             dailySolvedAttempts={progress.dailySolved?.[getTodayKey()]}
             highlightDaily={highlightDaily}
+            canUseDevMode={canUseDevMode}
+            devUnlockAll={devUnlockAll}
+            onToggleDevUnlock={() => setDevUnlockAll((prev) => !prev)}
             onSolveDaily={recordDailySolve}
             onStartLesson={handleStartLesson}
           />
@@ -189,6 +202,7 @@ export function App() {
           <PracticeView
             theme={theme}
             progress={progress}
+            devUnlockAll={devUnlockAll}
             onStartPractice={handleStartPractice}
             onStartTrickyPractice={handleStartTrickyPractice}
             onStartUnitPractice={handleStartUnitPractice}

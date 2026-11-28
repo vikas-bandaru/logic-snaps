@@ -355,21 +355,21 @@ export const ADAPTATIONS_PART_1: Record<
   },
   "2-0-1": {
     kids: {
-      q: "🐶 '5 puppies is more than 3 puppies' is TRUE.",
-      why: "5 > 3, so YES, it is TRUE!",
+      q: "🐶 5 puppies is more than 3 puppies.",
+      why: "5 is more than 3 — so YES, this statement is TRUE!",
     },
     grown: {
-      q: "📏 The comparison expression `5 > 3` evaluates to TRUE.",
+      q: "📏 5 > 3",
       why: "5 exceeds 3, so the relational predicate is TRUE.",
     },
   },
   "2-0-2": {
     kids: {
-      q: "📆 'A week has 8 days' is TRUE.",
-      why: "Wait — a week has 7 days, so that is FALSE!",
+      q: "📆 A week has 8 days.",
+      why: "A week has 7 days, so NO — this statement is FALSE!",
     },
     grown: {
-      q: "🗓️ Assertion: 'A standard calendar week contains 8 days.'",
+      q: "🗓️ A standard calendar week contains 8 days.",
       why: "False: a standard week has 7 days.",
     },
   },

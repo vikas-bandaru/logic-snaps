@@ -414,6 +414,24 @@ describe("Logic Snaps Learn", () => {
     expect(screen.queryByRole("heading", { name: "Out of hearts" })).toBeNull();
     expect(screen.getByText(/Number patterns · puzzle 2 of 6/i)).toBeInTheDocument();
   });
+
+  it("allows unlocking and launching any unit lesson in dev mode", () => {
+    render(<App />);
+
+    const vennLesson = screen.getByRole("button", {
+      name: /Groups and overlaps \(locked\)/i,
+    });
+    expect(vennLesson).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: /Dev: Unlock all/i }));
+    const unlockedVenn = screen.getByRole("button", {
+      name: /Groups and overlaps \(dev unlocked\)/i,
+    });
+    expect(unlockedVenn).not.toBeDisabled();
+
+    fireEvent.click(unlockedVenn);
+    expect(screen.getByText(/Groups and overlaps · puzzle 1 of 5/i)).toBeInTheDocument();
+  });
 });
 
 describe("Interactive Question Components", () => {
@@ -536,12 +554,19 @@ describe("Interactive Question Components", () => {
       />,
     );
 
+    const vennSvg = screen.getByRole("img", {
+      name: "Venn diagram for Cricket and Football",
+    });
+    expect(vennSvg).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole("button", { name: "Ravi" }));
     fireEvent.click(screen.getByRole("button", { name: "Cricket only" }));
     expect(latest).toBeNull();
+    expect(vennSvg.querySelectorAll(".venn-circle--active")).toHaveLength(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Arjun" }));
     fireEvent.click(screen.getByRole("button", { name: "Both" }));
     expect(latest).toBe(true);
+    expect(vennSvg.querySelectorAll(".venn-circle--active")).toHaveLength(2);
   });
 });

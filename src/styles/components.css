@@ -345,6 +345,31 @@
     border-radius: 999px;
   }
 
+  .roadmap-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dev-unlock-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px dashed var(--line);
+    background: var(--surf);
+    color: var(--ink2);
+    min-block-size: 26px;
+  }
+
+  .dev-unlock-btn--on {
+    border-style: solid;
+    border-color: var(--ok);
+    background: color-mix(in oklab, var(--ok) 15%, var(--surf));
+    color: var(--ok);
+  }
+
   /* Compact Daily Puzzle strip */
   .daily {
     display: flex;
@@ -588,6 +613,12 @@
     background: color-mix(in oklab, var(--surf2) 70%, var(--bg));
     border-color: color-mix(in oklab, var(--line) 85%, transparent);
     opacity: 0.68;
+  }
+
+  .unit-card--upcoming.unit-card--dev .unit-content,
+  .unit-card--upcoming.unit-card--dev .unit-emoji {
+    opacity: 1;
+    filter: none;
   }
 
   .unit-card--upcoming .unit-emoji {
@@ -1091,6 +1122,71 @@
     height: auto;
   }
 
+  .circ-frame {
+    fill: color-mix(in oklab, var(--surf2) 45%, var(--surf));
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+
+  .wire {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    transition: stroke 0.2s ease;
+  }
+
+  .wire--live {
+    stroke: var(--ok);
+    stroke-dasharray: 7 5;
+    animation: wire-flow 0.75s linear infinite;
+  }
+
+  .gate-box {
+    fill: var(--surf);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    transition: stroke 0.2s ease, fill 0.2s ease;
+  }
+
+  .gate-box--live {
+    fill: color-mix(in oklab, var(--ok) 15%, var(--surf));
+    stroke: var(--ok);
+  }
+
+  .gate-label {
+    fill: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .bulb-halo {
+    fill: transparent;
+    transition: fill 0.25s ease;
+  }
+
+  .bulb-halo--on {
+    fill: color-mix(in oklab, var(--cy) 22%, transparent);
+    animation: bulb-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes wire-flow {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+
+  @keyframes bulb-pulse {
+    0%,
+    100% {
+      opacity: 0.75;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
   .sw {
     display: flex;
     gap: 10px;
@@ -1152,6 +1248,67 @@
   }
 
   /* Venn */
+  .venn-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 6px auto 10px;
+  }
+
+  .venn-frame {
+    fill: color-mix(in oklab, var(--surf2) 45%, var(--surf));
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+
+  .venn-circle {
+    fill: color-mix(in oklab, var(--cy) 10%, transparent);
+    stroke: color-mix(in oklab, var(--cy) 55%, var(--line));
+    stroke-width: 2;
+    transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .venn-circle--right {
+    fill: color-mix(in oklab, var(--pk) 10%, transparent);
+    stroke: color-mix(in oklab, var(--pk) 55%, var(--line));
+  }
+
+  .venn-circle--active {
+    fill: color-mix(in oklab, var(--cy) 22%, transparent);
+    stroke: var(--cy);
+    stroke-width: 2.5;
+  }
+
+  .venn-circle--right.venn-circle--active {
+    fill: color-mix(in oklab, var(--pk) 20%, transparent);
+    stroke: var(--pk);
+  }
+
+  .venn-svg-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .venn-svg-count {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .venn-svg-count--both {
+    fill: var(--cy);
+  }
+
+  .venn-svg-neither {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    fill: var(--ink2);
+  }
+
   .venn {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1165,6 +1322,13 @@
     padding: 8px;
     min-block-size: 72px;
     text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .venn .zone--filled {
+    border-style: solid;
+    border-color: color-mix(in oklab, var(--cy) 45%, var(--line));
+    background: color-mix(in oklab, var(--accsoft) 35%, var(--surf));
   }
 
   .venn .zone b {

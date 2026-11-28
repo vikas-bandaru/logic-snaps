@@ -44,11 +44,59 @@ export function VennQuestion({ question, locked, onAnswerChange }: Props) {
     }
   };
 
+  const counts: Record<VennRegion, number> = {
+    left: 0,
+    right: 0,
+    both: 0,
+    neither: 0,
+  };
+  Object.values(placed).forEach((region) => {
+    counts[region] += 1;
+  });
+
   return (
     <div>
       <p className="small muted">
-        Tap a name, then tap its group. Tap an empty group to clear it.
+        Tap a name, then tap its group. Tap any filled group to clear it.
       </p>
+      <svg
+        className="venn-svg"
+        viewBox="0 0 320 132"
+        role="img"
+        aria-label={`Venn diagram for ${question.labels[0]} and ${question.labels[1]}`}
+      >
+        <rect className="venn-frame" x="4" y="4" width="312" height="124" rx="14" />
+        <circle
+          className={`venn-circle venn-circle--left ${counts.left > 0 || counts.both > 0 ? "venn-circle--active" : ""}`}
+          cx="122"
+          cy="68"
+          r="44"
+        />
+        <circle
+          className={`venn-circle venn-circle--right ${counts.right > 0 || counts.both > 0 ? "venn-circle--active" : ""}`}
+          cx="198"
+          cy="68"
+          r="44"
+        />
+        <text className="venn-svg-lbl" x="98" y="20" textAnchor="middle">
+          {question.labels[0]}
+        </text>
+        <text className="venn-svg-lbl" x="222" y="20" textAnchor="middle">
+          {question.labels[1]}
+        </text>
+        <text className="venn-svg-count" x="98" y="73" textAnchor="middle">
+          {counts.left}
+        </text>
+        <text className="venn-svg-count venn-svg-count--both" x="160" y="73" textAnchor="middle">
+          {counts.both}
+        </text>
+        <text className="venn-svg-count" x="222" y="73" textAnchor="middle">
+          {counts.right}
+        </text>
+        <text className="venn-svg-neither" x="306" y="118" textAnchor="end">
+          Outside: {counts.neither}
+        </text>
+      </svg>
       <div className="vitems">
         {question.items.map((item, index) => {
           if (placed[index]) return null;
@@ -73,7 +121,7 @@ export function VennQuestion({ question, locked, onAnswerChange }: Props) {
           <button
             key={region}
             type="button"
-            className="zone"
+            className={`zone ${counts[region] > 0 ? "zone--filled" : ""}`}
             onClick={() => handleZoneClick(region)}
           >
             <b>{label}</b>

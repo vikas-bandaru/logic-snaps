@@ -13,6 +13,7 @@ import {
 interface PracticeViewProps {
   theme: ThemeId;
   progress: UserProgress;
+  devUnlockAll?: boolean;
   onStartPractice: () => void;
   onStartTrickyPractice: () => void;
   onStartUnitPractice: (unitIndex: number) => void;
@@ -21,6 +22,7 @@ interface PracticeViewProps {
 export function PracticeView({
   theme,
   progress,
+  devUnlockAll = false,
   onStartPractice,
   onStartTrickyPractice,
   onStartUnitPractice,
@@ -161,8 +163,11 @@ export function PracticeView({
             openKey,
           );
           const completed = isUnitDone(unit, unitIndex, progress.done);
-          const isAvailable = unlocked.length > 0;
-          const drillCount = Math.min(5, unlocked.length);
+          const poolCount = devUnlockAll
+            ? unit.lessons.reduce((sum, l) => sum + l.questions.length, 0)
+            : unlocked.length;
+          const isAvailable = poolCount > 0;
+          const drillCount = Math.min(5, poolCount);
 
           return (
             <div
@@ -185,7 +190,7 @@ export function PracticeView({
                 </strong>
                 <small>
                   {isAvailable
-                    ? `${unlocked.length} puzzles unlocked`
+                    ? `${poolCount} puzzles unlocked`
                     : "Complete earlier units to unlock"}
                 </small>
               </div>
