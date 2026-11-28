@@ -18,6 +18,7 @@ function createInitialProgress(): UserProgress {
     day: "",
     todayXp: 0,
     dailySolved: {},
+    trickyIds: [],
   };
 
   try {
@@ -60,6 +61,30 @@ export function useProgress() {
       ...prev,
       hearts: Math.max(0, prev.hearts - 1),
     }));
+  }, []);
+
+  const recordMissedPuzzle = useCallback((questionId: string) => {
+    if (!questionId) return;
+    setProgress((prev) => {
+      const current = Array.isArray(prev.trickyIds) ? prev.trickyIds : [];
+      if (current.includes(questionId)) return prev;
+      return {
+        ...prev,
+        trickyIds: [...current, questionId],
+      };
+    });
+  }, []);
+
+  const clearTrickyPuzzle = useCallback((questionId: string) => {
+    if (!questionId) return;
+    setProgress((prev) => {
+      const current = Array.isArray(prev.trickyIds) ? prev.trickyIds : [];
+      if (!current.includes(questionId)) return prev;
+      return {
+        ...prev,
+        trickyIds: current.filter((id) => id !== questionId),
+      };
+    });
   }, []);
 
   const recordCompletion = useCallback(
@@ -113,6 +138,8 @@ export function useProgress() {
   return {
     progress,
     loseHeart,
+    recordMissedPuzzle,
+    clearTrickyPuzzle,
     recordCompletion,
     recordDailySolve,
   } as const;

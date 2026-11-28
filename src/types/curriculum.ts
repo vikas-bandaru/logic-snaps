@@ -121,12 +121,14 @@ export interface UserProgress {
   todayXp: number;
   lastPlay?: string;
   dailySolved?: Record<string, number>;
+  trickyIds?: string[];
 }
 
 export interface LessonContext {
   title: string;
   key: string | null;
   costHearts: boolean;
+  mode?: "lesson" | "practice" | "tricky";
 }
 
 export interface LessonResult {

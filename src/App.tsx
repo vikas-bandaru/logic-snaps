@@ -24,6 +24,7 @@ import {
   buildPracticeQuestions,
   buildUnitPracticeQuestions,
   getFirstOpenLessonKey,
+  getTrickyQuestions,
 } from "./utils/curriculum";
 import { getTodayKey } from "./utils/date";
 
@@ -34,7 +35,14 @@ function hasDailyQueryFlag(): boolean {
 
 export function App() {
   const { theme, setTheme } = useTheme();
-  const { progress, loseHeart, recordCompletion, recordDailySolve } = useProgress();
+  const {
+    progress,
+    loseHeart,
+    recordMissedPuzzle,
+    clearTrickyPuzzle,
+    recordCompletion,
+    recordDailySolve,
+  } = useProgress();
   const [highlightDaily] = useState(hasDailyQueryFlag);
 
   const [activeTab, setActiveTab] = useState<TabId>("learn");
@@ -72,13 +80,14 @@ export function App() {
     title: string,
     key: string | null,
     costHearts: boolean,
+    mode: LessonContext["mode"] = key ? "lesson" : "practice",
   ) => {
     if (costHearts && progress.hearts <= 0) {
       setHeartsDialogOpen(true);
       return;
     }
     setShowConfetti(false);
-    setLessonContext({ title, key, costHearts });
+    setLessonContext({ title, key, costHearts, mode });
     setLessonQuestions(questions.slice());
     setSessionId((prev) => prev + 1);
     setView("play");
@@ -92,7 +101,13 @@ export function App() {
 
   const handleStartPractice = () => {
     const practiceQuestions = buildPracticeQuestions(UNITS, progress.done, 8);
-    startSession(practiceQuestions, "Practice", null, false);
+    startSession(practiceQuestions, "Practice", null, false, "practice");
+  };
+
+  const handleStartTrickyPractice = () => {
+    const trickyQuestions = getTrickyQuestions(UNITS, progress.trickyIds ?? []);
+    if (trickyQuestions.length === 0) return;
+    startSession(trickyQuestions, "Tricky Snaps", null, false, "tricky");
   };
 
   const handleStartUnitPractice = (unitIndex: number) => {
@@ -169,6 +184,7 @@ export function App() {
           <PracticeView
             progress={progress}
             onStartPractice={handleStartPractice}
+            onStartTrickyPractice={handleStartTrickyPractice}
             onStartUnitPractice={handleStartUnitPractice}
           />
         )}
@@ -181,6 +197,8 @@ export function App() {
             initialQuestions={lessonQuestions}
             hearts={progress.hearts}
             onLoseHeart={loseHeart}
+            onMissQuestion={recordMissedPuzzle}
+            onClearTricky={clearTrickyPuzzle}
             onQuit={() => handleSelectTab("learn")}
             onFinish={handleFinishSession}
           />

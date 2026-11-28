@@ -5,6 +5,7 @@ import {
   formatHearts,
   getFirstOpenLessonKey,
   getPracticeSummary,
+  getTrickyQuestions,
   getUnlockedUnitQuestions,
   isUnitDone,
 } from "../../utils/curriculum";
@@ -12,17 +13,20 @@ import {
 interface PracticeViewProps {
   progress: UserProgress;
   onStartPractice: () => void;
+  onStartTrickyPractice: () => void;
   onStartUnitPractice: (unitIndex: number) => void;
 }
 
 export function PracticeView({
   progress,
   onStartPractice,
+  onStartTrickyPractice,
   onStartUnitPractice,
 }: PracticeViewProps) {
   const summary = getPracticeSummary(UNITS, progress.done, 8);
   const openKey = getFirstOpenLessonKey(UNITS, progress.done);
   const heartsNeeded = MAX_HEARTS - progress.hearts;
+  const trickyCount = getTrickyQuestions(UNITS, progress.trickyIds ?? []).length;
 
   return (
     <section className="view view--practice" id="vPractice">
@@ -58,6 +62,39 @@ export function PracticeView({
           </small>
         </div>
       </div>
+
+      {/* Tricky Snaps mistake vault */}
+      <article
+        className={`card practice-tricky ${trickyCount === 0 ? "practice-tricky--clear" : ""}`}
+        aria-label="Tricky Snaps mistake vault"
+      >
+        <div className="practice-hero-top">
+          <h2>Tricky Snaps</h2>
+          <span
+            className={`unit-pill ${trickyCount > 0 ? "unit-pill--tricky" : "unit-pill--done"}`}
+          >
+            {trickyCount === 0
+              ? "Vault clear"
+              : `${trickyCount} ${trickyCount === 1 ? "puzzle" : "puzzles"} saved`}
+          </span>
+        </div>
+        <p className="muted small practice-hero-desc">
+          {trickyCount === 0
+            ? "Missed puzzles from lessons and drills land here automatically so you can master them later."
+            : `Revisit the ${trickyCount} ${trickyCount === 1 ? "puzzle" : "puzzles"} you slipped on. Solve one here to clear it from your vault.`}
+        </p>
+        {trickyCount > 0 && (
+          <button
+            type="button"
+            className="btn practice-tricky-cta"
+            id="startTrickyPractice"
+            onClick={onStartTrickyPractice}
+          >
+            Clear {trickyCount} tricky{" "}
+            {trickyCount === 1 ? "puzzle" : "puzzles"}
+          </button>
+        )}
+      </article>
 
       {/* Primary mixed practice card */}
       <article className="card practice-hero">

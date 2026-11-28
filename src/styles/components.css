@@ -1358,6 +1358,32 @@
     width: 100%;
   }
 
+  .practice-tricky {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-color: color-mix(in oklab, var(--warn) 45%, var(--line));
+    background: linear-gradient(
+      145deg,
+      color-mix(in oklab, var(--warn) 10%, var(--surf)),
+      var(--surf)
+    );
+  }
+
+  .practice-tricky--clear {
+    border-color: var(--line);
+    background: var(--surf);
+  }
+
+  .unit-pill--tricky {
+    background: color-mix(in oklab, var(--warn) 16%, transparent);
+    color: var(--ink);
+  }
+
+  .practice-tricky-cta {
+    width: 100%;
+  }
+
   .practice-section-head {
     display: flex;
     align-items: baseline;

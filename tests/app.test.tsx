@@ -3,8 +3,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import App from "../src/App";
 import { DAILY_PUZZLES, UNITS } from "../src/data/curriculum";
 import { adaptQuestion } from "../src/data/themeAdaptations";
+import { PROGRESS_STORAGE_KEY } from "../src/hooks/useProgress";
 import {
   getDailyPuzzleIndex,
+  getTrickyQuestions,
   isDailyGuessCorrect,
 } from "../src/utils/curriculum";
 import { getTodayKey } from "../src/utils/date";
@@ -272,6 +274,67 @@ describe("Logic Snaps Learn", () => {
     fireEvent.click(within(nav2).getByRole("button", { name: /Practice/i }));
     expect(screen.getByRole("button", { name: "Start 8 puzzles" })).toBeInTheDocument();
     expect(screen.getAllByText("10 puzzles unlocked").length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("getTrickyQuestions resolves unique existing question IDs in order", () => {
+    const resolved = getTrickyQuestions(UNITS, ["0-0-2", "missing-id", "0-0-0", "0-0-2"]);
+    expect(resolved.map((q) => q.id)).toEqual(["0-0-2", "0-0-0"]);
+  });
+
+  it("saves missed puzzles into Tricky Snaps and clears them when solved there", () => {
+    render(<App />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+
+    // Vault starts empty in Practice view
+    fireEvent.click(within(nav).getByRole("button", { name: /Practice/i }));
+    expect(screen.getByText("Vault clear")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Clear .* tricky/i })).toBeNull();
+
+    // Return to Learn, start Lesson 1, and miss the first numeric puzzle ("0-0-0")
+    fireEvent.click(within(nav).getByRole("button", { name: /Learn/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Number patterns/i }));
+
+    fireEvent.click(screen.getByRole("button", { name: "9" }));
+    fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
+    expect(screen.getByText("❌ Not quite")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "GOT IT" }));
+    fireEvent.click(screen.getByRole("button", { name: "Quit lesson" }));
+
+    const savedAfterMiss = JSON.parse(
+      localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}",
+    );
+    expect(savedAfterMiss.trickyIds).toEqual(["0-0-0"]);
+    expect(savedAfterMiss.hearts).toBe(4);
+
+    // Go to Practice and launch Tricky Snaps
+    const navBack = screen.getByRole("navigation", { name: "Primary" });
+    fireEvent.click(within(navBack).getByRole("button", { name: /Practice/i }));
+    expect(screen.getByText("1 puzzle saved")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Clear 1 tricky puzzle/i }));
+
+    expect(screen.getByText(/Tricky Snaps · puzzle 1 of 1/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "0" }));
+    fireEvent.click(screen.getByRole("button", { name: "CHECK" }));
+    expect(screen.getByText("✅ Correct!")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "CONTINUE" }));
+
+    expect(
+      screen.getByRole("heading", { name: "Practice done — hearts refilled!" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Tricky Snaps")).toBeInTheDocument();
+
+    const savedAfterClear = JSON.parse(
+      localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}",
+    );
+    expect(savedAfterClear.trickyIds).toEqual([]);
+    expect(savedAfterClear.xp).toBe(25);
+    expect(savedAfterClear.hearts).toBe(5);
+
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    const navFinal = screen.getByRole("navigation", { name: "Primary" });
+    fireEvent.click(within(navFinal).getByRole("button", { name: /Practice/i }));
+    expect(screen.getByText("Vault clear")).toBeInTheDocument();
   });
 });
 
